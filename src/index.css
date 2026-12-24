@@ -125,7 +125,30 @@
   animation: worldPhoto 0.7s ease-out;
 }
 
+/* The pictures are never still: a slow glide, plus a push forward with the scroll */
+.world-push {
+  transform: scale(var(--push, 1));
+}
+.world-drift {
+  transform: scale(1.08);
+  animation: worldDrift 11s ease-in-out infinite alternate;
+}
+@keyframes worldDrift {
+  from {
+    transform: scale(1.08) translate3d(1.2%, 0, 0);
+  }
+  to {
+    transform: scale(1.2) translate3d(-2.4%, -1%, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  :not(.world-force) > .world-push {
+    transform: none;
+  }
+  :not(.world-force) > .world-push > .world-drift {
+    animation: none;
+  }
   .world-photo,
   .animate-christmas-twinkle {
     animation: none !important;

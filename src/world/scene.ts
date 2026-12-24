@@ -676,12 +676,21 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   let last = 0;
   let clock = 0;
   let slow = 0;
+  let crawl = 0;
   let frames = 0;
   function loop(now: number) {
     raf = requestAnimationFrame(loop);
     // Standing at a stop only the flames and leaves move, so half the frames are enough
     const resting = photo.covered && Math.abs(target - current) < 0.002;
     if (resting && now - last < 30) return;
+    // Hopeless devices go back to the moving pictures quickly
+    crawl = now - last > 250 ? crawl + 1 : 0;
+    if (crawl > 12) {
+      active = false;
+      sync();
+      o.onSlow?.();
+      return;
+    }
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     clock += dt;

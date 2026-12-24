@@ -3,7 +3,7 @@
  * hold up scrolling, typing or tapping.
  */
 import { createWorld, type World } from './scene';
-import type { FromWorker, ToWorker } from './connect';
+import { apply, type FromWorker, type ToWorker } from './connect';
 
 const say = (message: FromWorker) => postMessage(message);
 let world: World | null = null;
@@ -15,11 +15,7 @@ function handle(m: ToWorker) {
     waiting.push(m);
     return;
   }
-  if (m.type === 'station') world.setStation(m.value, m.jump);
-  else if (m.type === 'active') world.setActive(m.value);
-  else if (m.type === 'pointer') world.setPointer(m.x, m.y);
-  else if (m.type === 'resize') world.resize(m.width, m.height, m.dpr);
-  else if (m.type === 'preload') world.preload();
+  apply(world, m);
 }
 
 onmessage = ({ data }: MessageEvent<ToWorker>) => {
@@ -27,19 +23,13 @@ onmessage = ({ data }: MessageEvent<ToWorker>) => {
     handle(data);
     return;
   }
-  // Slow software drawing would be worse than the pictures
-  const usable = data.force || data.canvas.getContext('webgl2', { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
-  if (!usable) {
-    say({ type: 'failed' });
-    return;
-  }
-  data.canvas.addEventListener('webglcontextlost', () => say({ type: 'failed' }));
-  createWorld({ ...data, onSlow: () => say({ type: 'failed' }) }).then(
+  data.canvas.addEventListener('webglcontextlost', () => say({ type: 'failed', why: 'graphics were reset' }));
+  createWorld({ ...data, onSlow: () => say({ type: 'failed', why: 'too slow' }) }).then(
     (made) => {
       world = made;
       waiting.splice(0).forEach(handle);
       say({ type: 'ready' });
     },
-    () => say({ type: 'failed' }),
+    (e: unknown) => say({ type: 'failed', why: String(e) }),
   );
 };
