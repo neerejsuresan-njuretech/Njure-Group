@@ -22,4 +22,30 @@ Pushing to `main` builds the site and publishes it to GitHub Pages.
 | Page titles and search descriptions | `src/seo/routes.ts` |
 | Christmas and New Year dates and greetings | `src/lib/season.ts` |
 | Home page figures | `src/pages/HomePage.tsx` |
+| The 3D world: models, light and camera | `src/world/` |
 | Job openings | `src/pages/CareersPage.tsx` |
+
+## The 3D world
+
+Every object is modelled in code in `src/world/props.ts` and drawn live with [three.js](https://threejs.org).
+
+Each of the six stops also has film-quality pictures in `public/world/photo/`: one wide, one tall, and a small mask of the lamplight for the flicker. They are path-traced (light is followed bounce by bounce, as in film effects) from the same models and the same camera. `src/world/photo.ts` projects each picture back onto the live models. A stop therefore looks like the film render, while the camera, flames, water and leaves still move. Between stops the live 3D takes over.
+
+Devices without WebGL get the pictures alone, one per stop. Visitors with data saver on get the first picture only. The scene lowers its own resolution on slower devices and stops drawing when it is off screen.
+
+### Changing a scene
+
+The pictures must match the models. After moving or changing anything that shows, make them again:
+
+1. Run `npx vite --port 5199`, then `python3 tools/film/export.py`.
+2. Run `python3 tools/film/render.py <stop 0-5> <wide|tall> 26 1.0 out.exr`. It needs `pip install bpy` (Blender) and the materials below, in the folder named by `FILM_LIB`.
+3. Run `python3 tools/film/finish.py out.exr out.png mask.png`.
+4. Save the picture and mask as `public/world/photo/<wide|tall>-<stop>.webp` and `...-<stop>-lamp.webp`.
+
+Tree and shrub positions, camera stops and lens settings are shared between `src/world/scene.ts` and `tools/film/render.py`. Change them in both.
+
+### Credits
+
+- Live textures (wood, brick, grass, water): the three.js examples (MIT).
+- Film materials: [Filament](https://github.com/google/filament) sample textures (CC0), and rock and ground from [ambientCG](https://ambientcg.com) (CC0) as packaged with [Terrain3D](https://github.com/TokisanGames/Terrain3D).
+- Sky and light: simulated in Blender.

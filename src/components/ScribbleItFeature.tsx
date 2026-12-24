@@ -27,7 +27,7 @@ const POINTS = [
 export const ScribbleItFeature: React.FC = () => (
   <section
     aria-labelledby="scribble-it-heading"
-    className="py-20 md:py-28 bg-[#05150f]/45 backdrop-blur-sm border-b border-amber-200/10"
+    className="py-20 md:py-28 bg-[#05150f] border-b border-amber-200/10"
   >
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div className="lg:col-span-5 space-y-5">

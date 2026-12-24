@@ -33,148 +33,6 @@
     radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.12) 0px, transparent 52%);
 }
 
-/* Visibly animated Kerala cultural neon keyframes */
-@keyframes keralaKathakaliFloat {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-22px) rotate(2.5deg);
-  }
-}
-
-@keyframes keralaPalmSway {
-  0%, 100% {
-    transform: rotate(0deg) scale(1);
-    transform-origin: top right;
-  }
-  50% {
-    transform: rotate(-5.5deg) scale(1.02);
-    transform-origin: top right;
-  }
-}
-
-@keyframes keralaBoatSurge {
-  0%, 100% {
-    transform: translateX(0px) translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateX(-40px) translateY(-14px) rotate(-2.2deg);
-  }
-}
-
-@keyframes keralaFlameFlicker {
-  0%, 100% {
-    transform: scale(1) translateY(0px);
-    filter: drop-shadow(0 0 12px #fbbf24) drop-shadow(0 0 24px #f59e0b);
-    opacity: 0.88;
-  }
-  30% {
-    transform: scale(1.12) translateY(-4px) skewX(-1.5deg);
-    filter: drop-shadow(0 0 18px #fef08a) drop-shadow(0 0 32px #fbbf24);
-    opacity: 1;
-  }
-  60% {
-    transform: scale(0.96) translateY(2px) skewX(1deg);
-    filter: drop-shadow(0 0 14px #f59e0b) drop-shadow(0 0 22px #d97706);
-    opacity: 0.8;
-  }
-  80% {
-    transform: scale(1.16) translateY(-5px);
-    filter: drop-shadow(0 0 22px #fef08a) drop-shadow(0 0 38px #fbbf24);
-    opacity: 0.96;
-  }
-}
-
-@keyframes keralaNettipattamSway {
-  0%, 100% {
-    transform: rotate(0deg) translateY(0px);
-    transform-origin: top center;
-  }
-  50% {
-    transform: rotate(3.5deg) translateY(-10px);
-    transform-origin: top center;
-  }
-}
-
-@keyframes keralaChendaBeat {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-  }
-  20% {
-    transform: scale(1.06) rotate(-2deg);
-  }
-  45% {
-    transform: scale(0.98) rotate(1deg);
-  }
-  70% {
-    transform: scale(1.08) rotate(2deg);
-  }
-}
-
-@keyframes keralaWaterRoll {
-  0% {
-    transform: translateX(0px) scaleY(1);
-  }
-  50% {
-    transform: translateX(-55px) scaleY(1.25);
-  }
-  100% {
-    transform: translateX(0px) scaleY(1);
-  }
-}
-
-@keyframes keralaNeonLuminous {
-  0%, 100% {
-    opacity: 0.56;
-    filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 24px currentColor);
-  }
-  50% {
-    opacity: 0.74;
-    filter: drop-shadow(0 0 20px currentColor) drop-shadow(0 0 42px currentColor);
-  }
-}
-
-@keyframes keralaAmbientPulse {
-  0%, 100% {
-    transform: scale(1) translate(0px, 0px);
-    opacity: 0.20;
-  }
-  50% {
-    transform: scale(1.28) translate(18px, -18px);
-    opacity: 0.36;
-  }
-}
-
-/* Christmas Snowfall, Hanging Nakshatra Star & Fairy Light Keyframes */
-@keyframes christmasSnowfall {
-  0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: var(--snow-opacity, 0.75);
-  }
-  88% {
-    opacity: var(--snow-opacity, 0.75);
-  }
-  100% {
-    transform: translate3d(var(--snow-drift, 32px), 108vh, 0) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes christmasStarSwing {
-  0%, 100% {
-    transform: rotate(-3.2deg);
-    transform-origin: top center;
-  }
-  50% {
-    transform: rotate(3.2deg);
-    transform-origin: top center;
-  }
-}
-
 @keyframes christmasBulbTwinkle {
   0%, 100% {
     opacity: 0.45;
@@ -186,70 +44,59 @@
   }
 }
 
-/* Clearly visible active animation utility classes */
-.animate-kerala-float-kathakali {
-  animation: keralaKathakaliFloat 5s ease-in-out infinite;
-}
-
-.animate-kerala-palm-sway {
-  animation: keralaPalmSway 4.5s ease-in-out infinite;
-}
-
-.animate-kerala-boat-surge {
-  animation: keralaBoatSurge 5.5s ease-in-out infinite;
-}
-
-.animate-kerala-flame-flicker {
-  animation: keralaFlameFlicker 2s ease-in-out infinite;
-}
-
-.animate-kerala-nettipattam {
-  animation: keralaNettipattamSway 5s ease-in-out infinite;
-}
-
-.animate-kerala-chenda {
-  animation: keralaChendaBeat 3s ease-in-out infinite;
-}
-
-.animate-kerala-water-roll {
-  animation: keralaWaterRoll 6s ease-in-out infinite;
-}
-
-.animate-kerala-neon-glow {
-  animation: keralaNeonLuminous 4s ease-in-out infinite;
-}
-
-.animate-kerala-ambient-orb {
-  animation: keralaAmbientPulse 6s ease-in-out infinite;
-}
-
-.animate-christmas-snow {
-  animation: christmasSnowfall var(--snow-duration, 14s) linear infinite;
-  will-change: transform, opacity;
-}
-
-.animate-christmas-star-swing {
-  animation: christmasStarSwing 5.5s ease-in-out infinite;
-  will-change: transform;
-}
-
 .animate-christmas-twinkle {
   animation: christmasBulbTwinkle 3.2s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
+/* Soft shade behind text that sits on the 3D world. Fades out at the top and
+   bottom so neighbouring sections blend while scrolling. */
+.journey-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(4 10 9 / 0.94) 0%, rgb(4 10 9 / 0.86) 38%, rgb(4 10 9 / 0.45) 56%, transparent 72%);
+}
+.journey-shade::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 22svh;
+  background: linear-gradient(to bottom, rgb(4 10 9 / 0.94), transparent);
+}
+.journey-shade-centre::after {
+  content: none;
+}
+.journey-shade-centre {
+  background: radial-gradient(ellipse 75% 60% at 50% 50%, rgb(4 10 9 / 0.78), rgb(4 10 9 / 0.5) 55%, transparent);
+}
+@media (width >= 64rem) {
+  .journey-shade::after {
+    content: none;
+  }
+  .journey-shade-left,
+  .journey-shade-right {
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  }
+  .journey-shade-left {
+    background: linear-gradient(to right, rgb(4 10 9 / 0.88), rgb(4 10 9 / 0.68) 34%, transparent 62%);
+  }
+  .journey-shade-right {
+    background: linear-gradient(to left, rgb(4 10 9 / 0.88), rgb(4 10 9 / 0.68) 34%, transparent 62%);
+  }
+}
+
+@keyframes worldPhoto {
+  from {
+    opacity: 0;
+  }
+}
+
+.world-photo {
+  animation: worldPhoto 0.9s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-kerala-float-kathakali,
-  .animate-kerala-palm-sway,
-  .animate-kerala-boat-surge,
-  .animate-kerala-flame-flicker,
-  .animate-kerala-nettipattam,
-  .animate-kerala-chenda,
-  .animate-kerala-water-roll,
-  .animate-kerala-neon-glow,
-  .animate-kerala-ambient-orb,
-  .animate-christmas-snow,
-  .animate-christmas-star-swing,
+  .world-photo,
   .animate-christmas-twinkle {
     animation: none !important;
   }
