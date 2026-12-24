@@ -7,8 +7,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { KeralaBackground } from './components/KeralaBackground';
-import { ChristmasAtmosphere } from './components/ChristmasAtmosphere';
+import { WorldBackdrop } from './components/WorldBackdrop';
 import { RouteSEO } from './components/RouteSEO';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -17,11 +16,8 @@ import { VisionPage } from './pages/VisionPage';
 import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { getSeasonalGreeting } from './lib/season';
 
 export default function App() {
-  const isFestive = getSeasonalGreeting() !== null;
-
   return (
     <Router>
       <RouteSEO />
@@ -33,11 +29,8 @@ export default function App() {
           Skip to content
         </a>
 
-        {/* Visible Animated Kerala Cultural Neon Background (Christmas Edition) */}
-        <KeralaBackground />
-
-        {/* Star lanterns and snowfall, shown only in the festive season */}
-        {isFestive && <ChristmasAtmosphere />}
+        {/* 3D Kerala backwater */}
+        <WorldBackdrop />
 
         {/* Persistent Multi-Page Navigation */}
         <Navbar />

@@ -11,7 +11,7 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section className="py-20 md:py-28 bg-[#061812]/45 backdrop-blur-sm border-b border-amber-200/10 relative">
+    <section className="py-20 md:py-28 bg-[#061812] border-b border-amber-200/10 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
         {/* Section Header */}
