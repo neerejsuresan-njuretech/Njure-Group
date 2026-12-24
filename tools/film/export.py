@@ -17,7 +17,7 @@ D.mkdir(parents=True, exist_ok=True)
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PAGE = """<canvas id=c style="width:100vw;height:100vh"></canvas><script type=module>
 import { createWorld } from '/src/world/scene.ts';
-await createWorld({ canvas: document.getElementById('c'), festive: false, still: true, start: 0, film: true, onReady() {} });
+await createWorld({ canvas: document.getElementById('c'), width: 320, height: 180, dpr: 1, lite: false, festive: false, still: true, start: 0, film: true });
 window.ok = 1;</script>"""
 JS='''async()=>{
  const b64=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};

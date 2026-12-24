@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./assets/fonts/plus-jakarta-sans.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat';
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/caveat.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono.woff2') format('woff2');
+}
+
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -85,6 +104,17 @@
   }
 }
 
+/* The world behind every page: a tiny blurred preview that travels inside the
+   HTML, then the picture on top of it */
+.world-preview {
+  background: var(--wide) center / cover;
+}
+@media (max-aspect-ratio: 17/20) {
+  .world-preview {
+    background-image: var(--tall);
+  }
+}
+
 @keyframes worldPhoto {
   from {
     opacity: 0;
@@ -92,7 +122,7 @@
 }
 
 .world-photo {
-  animation: worldPhoto 0.9s ease-out;
+  animation: worldPhoto 0.7s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

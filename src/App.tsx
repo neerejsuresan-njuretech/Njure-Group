@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WorldBackdrop } from './components/WorldBackdrop';
@@ -19,7 +19,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
   return (
-    <Router>
+    <>
       <RouteSEO />
       <div className="min-h-screen bg-[#061812] text-slate-100 flex flex-col font-sans selection:bg-red-700/40 selection:text-amber-100 relative">
         <a
@@ -51,6 +51,6 @@ export default function App() {
         {/* Corporate Footer */}
         <Footer />
       </div>
-    </Router>
+    </>
   );
 }

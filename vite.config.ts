@@ -2,7 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
-import {defineConfig, type Plugin} from 'vite';
+import {pathToFileURL} from 'node:url';
+import {build, defineConfig, type Plugin} from 'vite';
 import {SEO_ROUTES, type RouteSeoConfig} from './src/seo/routes.ts';
 
 function escapeHtmlAttr(value: string): string {
@@ -20,7 +21,7 @@ function escapeHtmlText(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-function injectRouteSeoIntoHtml(templateHtml: string, route: RouteSeoConfig): string {
+function injectRouteSeoIntoHtml(templateHtml: string, route: RouteSeoConfig, body: string): string {
   let html = templateHtml;
 
   const safeTitle = escapeHtmlText(route.title);
@@ -72,11 +73,8 @@ function injectRouteSeoIntoHtml(templateHtml: string, route: RouteSeoConfig): st
     html = html.replace(/<\/head>/i, `    ${routeJsonLdTag}\n  </head>`);
   }
 
-  // Inject crawlable semantic HTML inside #root so Googlebot sees full page content on HTTP 200 first byte
-  html = html.replace(
-    /<div\s+id="root"><\/div>/i,
-    `<div id="root">${route.staticHtml.trim()}</div>`,
-  );
+  // The finished page, so it shows (and search engines can read it) before any script runs
+  html = html.replace(/<div\s+id="root"><\/div>/i, () => `<div id="root">${body}</div>`);
 
   return html;
 }
@@ -89,15 +87,25 @@ function njureStaticSeoPlugin(): Plugin {
     configResolved(config) {
       outDir = config.build.outDir || 'dist';
     },
-    closeBundle() {
+    async closeBundle() {
       const distRoot = path.resolve(process.cwd(), outDir);
       const baseHtmlPath = path.join(distRoot, 'index.html');
       if (!fs.existsSync(baseHtmlPath)) return;
 
       const templateHtml = fs.readFileSync(baseHtmlPath, 'utf-8');
 
+      const workRoot = path.resolve(process.cwd(), 'node_modules/.prerender');
+      await build({
+        configFile: false,
+        logLevel: 'warn',
+        plugins: [react()],
+        build: {ssr: 'src/prerender.tsx', outDir: workRoot, emptyOutDir: true},
+      });
+      const {render} = (await import(pathToFileURL(path.join(workRoot, 'prerender.js')).href)) as {render: (url: string) => string};
+
       for (const route of SEO_ROUTES) {
-        const renderedHtml = injectRouteSeoIntoHtml(templateHtml, route);
+        const url = route.path === '/' ? '/' : `${route.path}/`;
+        const renderedHtml = injectRouteSeoIntoHtml(templateHtml, route, render(url));
         const targetDir = route.outputDir ? path.join(distRoot, route.outputDir) : distRoot;
         fs.mkdirSync(targetDir, {recursive: true});
         fs.writeFileSync(path.join(targetDir, 'index.html'), renderedHtml, 'utf-8');
@@ -110,6 +118,7 @@ export default defineConfig(() => {
   return {
     base: '/',
     plugins: [react(), tailwindcss(), njureStaticSeoPlugin()],
+    worker: {format: 'es' as const},
     resolve: {
       alias: {
         '@': path.resolve(process.cwd(), '.'),

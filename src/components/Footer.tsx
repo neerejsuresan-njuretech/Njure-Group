@@ -2,10 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ExternalLink, MapPin, Mail, Phone } from 'lucide-react';
 import { NjureEmblem } from './Logo';
-import { getSeasonalGreeting } from '../lib/season';
+import { useSeason } from '../lib/useSeason';
 
 export const Footer: React.FC = () => {
-  const greeting = getSeasonalGreeting();
+  const greeting = useSeason();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

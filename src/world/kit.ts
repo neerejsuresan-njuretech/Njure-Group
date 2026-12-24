@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
+/** How finely round things are modelled: 1 for the film renders, less for live 3D. */
+export const quality = { round: 1 };
+export const sides = (n: number, least = 6) => Math.max(least, Math.round(n * quality.round));
+
 /** Small seeded random generator, so the world looks the same on every visit. */
 export function seeded(seed: number) {
   let s = seed >>> 0;
@@ -141,12 +145,13 @@ export function softBlock(w: number, h: number, d: number, power = 4, seg = 28) 
   return g;
 }
 
-export function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, colour = true) {
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  draw(canvas.getContext('2d')!);
-  const tex = new THREE.CanvasTexture(canvas);
+type Canvas2D = CanvasRenderingContext2D;
+
+/** Draws a texture. Works on the page and in a background worker, which has no document. */
+export function canvasTexture(w: number, h: number, draw: (c: Canvas2D) => void, colour = true) {
+  const canvas = typeof document === 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
+  draw(canvas.getContext('2d') as Canvas2D);
+  const tex = new THREE.CanvasTexture(canvas as HTMLCanvasElement);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.anisotropy = 8;
   if (colour) tex.colorSpace = THREE.SRGBColorSpace;
