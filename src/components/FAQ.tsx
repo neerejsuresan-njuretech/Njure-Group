@@ -1,54 +1,10 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowRight, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-interface FAQItem {
-  question: string;
-  answer: string;
-  category: string;
-}
+import { FAQS } from '../data/faqs';
 
 export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const faqs: FAQItem[] = [
-    {
-      category: 'Corporate Overview',
-      question: "What is Njure Group and how do its four operating divisions collaborate?",
-      answer:
-        "Njure Group is a diversified enterprise ecosystem headquartered in Vattoli Bazar, Balussery, Kozhikode, Kerala. We operate across four high-impact divisions: enterprise technology (Njure Tech), handloom heritage apparel (Vastrathalam), hyperlocal community trade (Dozo), and sustainable mobility engineering (B+ Energies). Each venture functions with operational independence while sharing core technological infrastructure, strategic capital, and our guiding ethos of human dignity."
-    },
-    {
-      category: 'Enterprise Technology',
-      question: "How can businesses collaborate with Njure Tech for ITSM automation and Voice AI?",
-      answer:
-        "Njure Tech engineers proprietary IT Service Management solutions through ScribbleIT, low-latency multilingual conversational voice AI, and zero-trust cloud infrastructure. Enterprises can schedule architectural reviews and pilots directly through tech.njuregroup.in or submit an inquiry through our corporate desk."
-    },
-    {
-      category: 'Handloom Heritage',
-      question: "How does Vastrathalam ensure 100% fair trade and authenticity for Kerala weavers?",
-      answer:
-        "We bypass exploitative middlemen by partnering directly with master weaver cooperatives in Balaramapuram, Chendamangalam, and Kuthampully. Every Kasavu saree and ethnic drape is certified for authenticity, and sales margins flow directly into artisan household bank accounts. Discover the collections at vastrathalam.njuregroup.in."
-    },
-    {
-      category: 'Hyperlocal Commerce',
-      question: "What makes the Dozo platform different from conventional gig economy apps?",
-      answer:
-        "Unlike platforms that penalize gig workers with opaque algorithmic scoring and steep 25–40% commissions, Dozo guarantees local electricians, plumbers, and neighborhood merchants retain over 92% of their service earnings. All transactions settle via automated digital escrow with rapid 5-kilometer localized dispatch."
-    },
-    {
-      category: 'Clean Mobility',
-      question: "What is the engineering focus of B+ Energies' hybrid motorcycle initiative?",
-      answer:
-        "B+ Energies is developing an indigenous parallel hybrid powertrain for two-wheelers. By utilizing intelligent electric torque in stop-and-go urban traffic and high-efficiency combustion for highway cruising, our prototypes target a 45–60% reduction in daily commuting fuel expenses for middle-class families without range anxiety."
-    },
-    {
-      category: 'Headquarters & Partnerships',
-      question: "Where is the corporate headquarters located, and can we schedule an executive meeting?",
-      answer:
-        "Our registered corporate headquarters is located at Vattoli Bazar, Balussery, Kozhikode, Kerala — PIN 673612. We welcome strategic dialogues with prospective technology partners, institutional investors, and community organizations. Meetings can be scheduled through our corporate inquiries page."
-    }
-  ];
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -74,7 +30,7 @@ export const FAQ: React.FC = () => {
 
         {/* Accordion List */}
         <div className="space-y-4">
-          {faqs.map((faq, idx) => {
+          {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
@@ -90,6 +46,7 @@ export const FAQ: React.FC = () => {
                   onClick={() => toggleAccordion(idx)}
                   className="w-full px-6 py-5 flex items-center justify-between text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer"
                   aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
                 >
                   <div className="space-y-1">
                     <span className="text-[11px] font-semibold tracking-wider text-amber-300 font-mono-numbers">
@@ -110,7 +67,7 @@ export const FAQ: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-1 text-sm text-slate-200 leading-relaxed border-t border-white/5">
+                  <div id={`faq-answer-${idx}`} className="px-6 pb-6 pt-1 text-sm text-slate-200 leading-relaxed border-t border-white/5">
                     <p>{faq.answer}</p>
                   </div>
                 )}

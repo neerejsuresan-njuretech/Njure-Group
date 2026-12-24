@@ -1,5 +1,5 @@
 import React from 'react';
-import logoAsset from '../assets/logo.jpg';
+import logoAsset from '../assets/logo.webp';
 
 interface LogoProps {
   className?: string;

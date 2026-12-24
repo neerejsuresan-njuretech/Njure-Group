@@ -16,7 +16,7 @@ export const KeralaBackground: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none opacity-35 lg:opacity-55"
     >
       {/* Dynamic festive ambient luminous glow spots (Evergreen, Crimson, Warm Gold) */}
       <div className="absolute top-1/4 left-1/6 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none animate-kerala-ambient-orb" />

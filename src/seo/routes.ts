@@ -1,3 +1,5 @@
+import { FAQS } from '../data/faqs.ts';
+
 export interface RouteSeoConfig {
   /** Normalized route key without trailing slash (except '/') */
   path: string;
@@ -58,15 +60,28 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     ogTitle: 'Njure Group – Enterprise Tech, Handloom & Clean Mobility',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${SITE_ORIGIN}/#webpage`,
-      url: `${SITE_ORIGIN}/`,
-      name: 'Njure Group – Enterprise Tech, Handloom & Clean Mobility',
-      description:
-        'Corporate portal of Njure Group — a diversified enterprise ecosystem headquartered in Kozhikode, Kerala across enterprise software, handloom heritage, hyperlocal trade, and clean hybrid mobility.',
-      isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-      about: { '@id': `${SITE_ORIGIN}/#corporation` },
-      inLanguage: 'en-IN',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE_ORIGIN}/#webpage`,
+          url: `${SITE_ORIGIN}/`,
+          name: 'Njure Group – Enterprise Tech, Handloom & Clean Mobility',
+          description:
+            'Corporate portal of Njure Group — a diversified enterprise ecosystem headquartered in Kozhikode, Kerala across enterprise software, handloom heritage, hyperlocal trade, and clean hybrid mobility.',
+          isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+          about: { '@id': `${SITE_ORIGIN}/#corporation` },
+          inLanguage: 'en-IN',
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${SITE_ORIGIN}/#faq`,
+          mainEntity: FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        },
+      ],
     },
     staticHtml: `
       <div style="background:#061812;color:#f1f5f9;min-height:100vh;padding:24px;font-family:system-ui,sans-serif;">
@@ -77,10 +92,10 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           <section>
             <h2>Our Four Operating Divisions</h2>
             <ul>
-              <li><strong>Njure Tech</strong> (<a href="https://tech.njuregroup.in">tech.njuregroup.in</a>): Enterprise ITSM automation via ScribbleIT, low-latency multilingual Voice AI, and zero-trust cloud infrastructure.</li>
+              <li><strong>Njure Tech</strong> (<a href="https://tech.njuregroup.in">tech.njuregroup.in</a>): Open-source IT service management with <a href="https://scribbleit.njuregroup.in">SCRIBBLE-IT</a>, conversational Voice AI, and remote customer support and back-office operations.</li>
               <li><strong>Vastrathalam</strong> (<a href="https://vastrathalam.njuregroup.in">vastrathalam.njuregroup.in</a>): Authentic Kerala Kasavu handloom sarees woven in partnership with Balaramapuram, Chendamangalam, and Kuthampully weaver cooperatives.</li>
-              <li><strong>Dozo</strong>: Hyperlocal community service and trade marketplace ensuring local electricians, plumbers, and technicians retain over 92% of their earnings.</li>
-              <li><strong>B+ Energies</strong>: Clean mobility engineering developing indigenous parallel hybrid motorcycle powertrains to reduce daily fuel costs by 45–60%.</li>
+              <li><strong>Dozo</strong>: Hyperlocal service marketplace in development, designed so that local electricians, plumbers, and technicians keep over 92% of their earnings.</li>
+              <li><strong>B+ Energies</strong>: Clean mobility engineering developing indigenous parallel hybrid motorcycle powertrains, targeting a 45–60% cut in daily fuel costs.</li>
             </ul>
           </section>
           <section>
@@ -134,7 +149,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
         ${SHARED_NAV_HTML}
         <main>
           <h1>About Njure Group — Rooted in Kerala, Built for the World</h1>
-          <p>Headquartered in Vattoli Bazar, Balussery, Kozhikode, Kerala, Njure Group was founded by Neeraj Suresan on a clear conviction: enterprise technology and modern commerce must uplift human dignity, empower artisans, and protect working families.</p>
+          <p>Headquartered in Vattoli Bazar, Balussery, Kozhikode, Kerala, Njure Group was founded by Neerej S Suresan on a clear conviction: enterprise technology and modern commerce must uplift human dignity, empower artisans, and protect working families.</p>
           <section>
             <h2>Our Heritage &amp; Philosophy</h2>
             <p>Inspired by Kerala’s enduring craft traditions and global engineering ambition, Njure Group bridges enterprise software, handloom weaving heritage, fair-pay hyperlocal commerce, and clean hybrid mobility under one ethical umbrella.</p>
@@ -151,7 +166,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     outputDir: 'verticals',
     title: 'Operating Verticals – Njure Tech, Vastrathalam, Dozo, B+',
     description:
-      'Explore Njure Group’s four divisions: Njure Tech (ScribbleIT ITSM & Voice AI), Vastrathalam Kasavu handlooms, Dozo hyperlocal trade, and B+ Energies.',
+      'Explore Njure Group’s four divisions: Njure Tech (SCRIBBLE-IT ITSM & Voice AI), Vastrathalam Kasavu handlooms, Dozo hyperlocal trade, and B+ Energies.',
     ogTitle: 'Operating Verticals – Njure Tech, Vastrathalam, Dozo, B+',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -162,7 +177,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           url: `${SITE_ORIGIN}/verticals/`,
           name: 'Operating Verticals – Njure Tech, Vastrathalam, Dozo, B+',
           description:
-            'Explore Njure Group’s four divisions: Njure Tech (ScribbleIT ITSM & Voice AI), Vastrathalam Kasavu handlooms, Dozo hyperlocal trade, and B+ Energies.',
+            'Explore Njure Group’s four divisions: Njure Tech (SCRIBBLE-IT ITSM & Voice AI), Vastrathalam Kasavu handlooms, Dozo hyperlocal trade, and B+ Energies.',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
           about: { '@id': `${SITE_ORIGIN}/#corporation` },
           inLanguage: 'en-IN',
@@ -183,7 +198,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           <h1>Operating Divisions &amp; Verticals — Njure Group</h1>
           <section>
             <h2>Njure Tech — Enterprise Technology &amp; Voice AI</h2>
-            <p>Architecting ScribbleIT IT Service Management (ITSM), sub-300ms multilingual Voice AI engines, and sovereign zero-trust cloud systems. Visit <a href="https://tech.njuregroup.in">tech.njuregroup.in</a>.</p>
+            <p>Architecting SCRIBBLE-IT IT Service Management (ITSM), low-latency multilingual Voice AI engines, and sovereign zero-trust cloud systems. Visit <a href="https://tech.njuregroup.in">tech.njuregroup.in</a>.</p>
           </section>
           <section>
             <h2>Vastrathalam — Kerala Handloom Heritage</h2>
@@ -191,11 +206,11 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           </section>
           <section>
             <h2>Dozo — Dignified Hyperlocal Marketplace</h2>
-            <p>Connecting households with verified local electricians, plumbers, and neighborhood technicians who retain over 92% of service earnings with rapid escrow payouts.</p>
+            <p>In development: a platform to connect households with verified local electricians, plumbers, and technicians, designed so that they keep over 92% of service earnings.</p>
           </section>
           <section>
             <h2>B+ Energies — Clean Hybrid Mobility R&amp;D</h2>
-            <p>Developing indigenous parallel hybrid two-wheeler powertrains engineered to cut daily commuting fuel costs by 45–60% without range anxiety.</p>
+            <p>Developing indigenous parallel hybrid two-wheeler powertrains, targeting a 45–60% cut in daily commuting fuel costs without range anxiety.</p>
           </section>
         </main>
         ${SHARED_FOOTER_HTML}
@@ -243,7 +258,7 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
             <h2>Core Pillars of Our Governance Charter</h2>
             <ul>
               <li>Direct-to-artisan margins for Kerala’s heritage handloom weaving families.</li>
-              <li>Over 92% earnings retention and transparent algorithmic fairness for Dozo service partners.</li>
+              <li>A design goal of over 92% earnings retention for Dozo service partners at launch.</li>
               <li>Accessible fuel-saving hybrid mobility engineering via B+ Energies.</li>
               <li>Privacy-first, zero-trust enterprise architecture at Njure Tech.</li>
             </ul>
@@ -281,100 +296,6 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
             { '@type': 'ListItem', position: 2, name: 'Careers', item: `${SITE_ORIGIN}/careers/` },
-          ],
-        },
-        {
-          '@type': 'ItemList',
-          name: 'Open Roles at Njure Group',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              item: {
-                '@type': 'JobPosting',
-                title: 'Full-Stack Software Engineer (Njure Tech)',
-                description:
-                  'Architect next-generation ITSM orchestration modules for ScribbleIT, low-latency conversational voice AI pipelines, and enterprise-grade distributed systems.',
-                employmentType: 'FULL_TIME',
-                hiringOrganization: { '@id': `${SITE_ORIGIN}/#corporation` },
-                jobLocation: {
-                  '@type': 'Place',
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: 'Kozhikode',
-                    addressRegion: 'Kerala',
-                    postalCode: '673612',
-                    addressCountry: 'IN',
-                  },
-                },
-              },
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              item: {
-                '@type': 'JobPosting',
-                title: 'Artisan Sourcing & Textile Merchandiser (Vastrathalam)',
-                description:
-                  'Work directly with Kerala handloom weaver cooperatives, certify authentic Kasavu zari thread counts, and curate seasonal bridal and heritage collections.',
-                employmentType: 'FULL_TIME',
-                hiringOrganization: { '@id': `${SITE_ORIGIN}/#corporation` },
-                jobLocation: {
-                  '@type': 'Place',
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: 'Kozhikode',
-                    addressRegion: 'Kerala',
-                    postalCode: '673612',
-                    addressCountry: 'IN',
-                  },
-                },
-              },
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              item: {
-                '@type': 'JobPosting',
-                title: 'Hyperlocal Operations & Community Lead (Dozo)',
-                description:
-                  'Onboard and empower verified neighborhood electricians, plumbers, and local merchants across Malabar, ensuring fair-pay compliance and community trust.',
-                employmentType: 'FULL_TIME',
-                hiringOrganization: { '@id': `${SITE_ORIGIN}/#corporation` },
-                jobLocation: {
-                  '@type': 'Place',
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: 'Kozhikode',
-                    addressRegion: 'Kerala',
-                    postalCode: '673612',
-                    addressCountry: 'IN',
-                  },
-                },
-              },
-            },
-            {
-              '@type': 'ListItem',
-              position: 4,
-              item: {
-                '@type': 'JobPosting',
-                title: 'Powertrain & Battery Systems Prototype Engineer (B+ Energies)',
-                description:
-                  'Research, design, and bench-test parallel hybrid two-wheeler motor couplings and thermal-safe battery management systems calibrated for tropical conditions.',
-                employmentType: 'FULL_TIME',
-                hiringOrganization: { '@id': `${SITE_ORIGIN}/#corporation` },
-                jobLocation: {
-                  '@type': 'Place',
-                  address: {
-                    '@type': 'PostalAddress',
-                    addressLocality: 'Kozhikode',
-                    addressRegion: 'Kerala',
-                    postalCode: '673612',
-                    addressCountry: 'IN',
-                  },
-                },
-              },
-            },
           ],
         },
       ],
@@ -457,4 +378,8 @@ export function normalizeRoutePath(pathname: string): string {
 export function getRouteSeo(pathname: string): RouteSeoConfig {
   const normalized = normalizeRoutePath(pathname);
   return SEO_ROUTES.find((route) => route.path === normalized) || SEO_ROUTES[0];
+}
+
+export function isKnownRoute(pathname: string): boolean {
+  return SEO_ROUTES.some((route) => route.path === normalizeRoutePath(pathname));
 }

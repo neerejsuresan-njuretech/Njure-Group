@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { getRouteSeo } from '../seo/routes';
+import { getRouteSeo, isKnownRoute } from '../seo/routes';
 
 function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: string, content: string) {
   let tag = document.querySelector<HTMLMetaElement>(selector);
@@ -24,12 +24,21 @@ export function RouteSEO() {
     }
   }, [hash, navigate]);
 
+  // Scroll to a linked section (e.g. /verticals/#dozo), otherwise to the top
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (hash.startsWith('#/')) return;
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
 
+  useEffect(() => {
     const meta = getRouteSeo(pathname);
 
-    document.title = meta.title;
+    document.title = isKnownRoute(pathname) ? meta.title : 'Page Not Found – Njure Group';
 
     // Update meta description
     upsertMeta('meta[name="description"]', 'name', 'description', meta.description);

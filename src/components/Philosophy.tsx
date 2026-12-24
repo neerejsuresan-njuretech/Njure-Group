@@ -10,7 +10,7 @@ export const Philosophy: React.FC = () => {
       summary:
         'Eliminating manual friction across technical infrastructure, operational workflows, and software lifecycle pipelines.',
       description:
-        'Across all business units, our architecture prioritizes deterministic automation. From ScribbleIT ITSM orchestrations to automated gig matching algorithms, we design systems that self-heal, scale smoothly, and reduce repetitive human toil while maximizing precision.'
+        'Across all business units, our architecture prioritizes deterministic automation. From SCRIBBLE-IT ITSM orchestrations to automated gig matching algorithms, we design systems that self-heal, scale smoothly, and reduce repetitive human toil while maximizing precision.'
     },
     {
       index: '02',

@@ -10,10 +10,11 @@ Corporate Hotline / Telephone: +91 8281877050
 
 ## Core Operating Divisions
 
-- [Njure Tech](https://tech.njuregroup.in): Enterprise Technology, IT Service Management (ITSM) automation via ScribbleIT, low-latency conversational voice AI, and zero-trust cloud infrastructure.
+- [Njure Tech](https://tech.njuregroup.in): Enterprise Technology, conversational voice AI, and remote customer support and back-office operations.
+- [SCRIBBLE-IT](https://scribbleit.njuregroup.in): Free, open-source (AGPL-3.0) IT Service Management platform by Njure Tech. Source: https://github.com/neerejsuresan-njuretech/Scribble-IT-Test
 - [Vastrathalam](https://vastrathalam.njuregroup.in): Handloom heritage apparel preserving authentic Kerala Kasavu weaves (Balaramapuram, Chendamangalam, Kuthampully) with 100% fair trade direct weaver compensation.
-- [Dozo](https://dozo.njuregroup.in): Hyperlocal neighborhood service and artisan trade marketplace empowering local electricians, plumbers, and technicians with >92% earnings retention and instant digital escrow.
-- [B+ Energies](https://njuregroup.in/verticals/): Sustainable clean mobility engineering developing parallel hybrid motorcycle powertrains that reduce daily household commuting fuel costs by 45–60%.
+- [Dozo](https://njuregroup.in/verticals/#dozo): In development. Hyperlocal service marketplace designed so that local electricians, plumbers, and technicians keep over 92% of their earnings.
+- [B+ Energies](https://njuregroup.in/verticals/): Sustainable clean mobility engineering developing parallel hybrid motorcycle powertrains targeting a 45–60% cut in daily commuting fuel costs.
 
 ## Corporate Structure & Key Pages
 

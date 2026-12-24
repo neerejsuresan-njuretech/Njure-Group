@@ -30,7 +30,7 @@ export const VerticalsPage: React.FC = () => {
 
         {/* Live Venture Quick Links Banner */}
         <div className="p-6 rounded-2xl bg-[#0b261d] border border-amber-200/20 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-amber-200/15">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-amber-200/15">
             <div>
               <div className="text-xs text-amber-300 font-semibold tracking-wider">
                 Enterprise Technology Portal
@@ -39,7 +39,7 @@ export const VerticalsPage: React.FC = () => {
                 Njure Tech
               </h3>
               <p className="text-xs text-slate-300 mt-0.5">
-                ScribbleIT ITSM Suite &amp; Conversational Voice AI
+                SCRIBBLE-IT, Voice AI &amp; Remote Business Operations
               </p>
             </div>
             <a
@@ -53,7 +53,7 @@ export const VerticalsPage: React.FC = () => {
             </a>
           </div>
 
-          <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-amber-200/15">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-amber-200/15">
             <div>
               <div className="text-xs text-amber-300 font-semibold tracking-wider">
                 Kerala Handloom Heritage Portal
@@ -88,6 +88,8 @@ export const VerticalsPage: React.FC = () => {
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
+              aria-pressed={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
@@ -106,7 +108,7 @@ export const VerticalsPage: React.FC = () => {
             <div
               key={vertical.id}
               id={vertical.id}
-              className="p-8 md:p-10 rounded-2xl bg-[#0b261d] border border-amber-200/15 space-y-8 shadow-xl"
+              className="scroll-mt-28 p-6 sm:p-8 md:p-10 rounded-2xl bg-[#0b261d] border border-amber-200/15 space-y-8 shadow-xl"
             >
               {/* Card Header & External Link Action */}
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-6 border-b border-amber-200/10">
@@ -128,7 +130,7 @@ export const VerticalsPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-3">
+                <div className="md:shrink-0 flex flex-wrap items-center gap-3">
                   {vertical.externalLink && (
                     <a
                       href={vertical.externalLink}
