@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Kit, boxGeo, canvasTexture, chamferBox, seeded, softBlock } from './kit';
+import { Kit, boxGeo, canvasTexture, chamferBox, seeded, softBlock, quality, sides } from './kit';
 import type { Materials } from './materials';
 
 type V3 = [number, number, number];
@@ -64,9 +64,9 @@ export function brassLamp(k: Kit, m: Materials, flames: Flame[], at: V3, s = 1) 
   ];
   // Turned metal has no corners: run a smooth curve through the profile
   const turned = new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal')
-    .getPoints(p.length * 5)
+    .getPoints(Math.round(p.length * (quality.round < 1 ? 1 + 1.5 * quality.round : 5)))
     .map((v) => new THREE.Vector2(Math.max(0, v.x), v.y));
-  k.add(new THREE.LatheGeometry(turned, 72), m.brass, at, [0, 0, 0], s);
+  k.add(new THREE.LatheGeometry(turned, sides(72)), m.brass, at, [0, 0, 0], s);
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2 + Math.PI / 2;
     const x = Math.cos(a) * 0.36;
@@ -100,7 +100,7 @@ export function flowerCarpet(at: V3, radius: number, inner: number) {
       petals.push({ x: Math.cos(a) * rad + (r() - 0.5) * 0.02, z: Math.sin(a) * rad + (r() - 0.5) * 0.02, c: band });
     }
   }
-  const geo = new THREE.IcosahedronGeometry(0.03, 1);
+  const geo = new THREE.IcosahedronGeometry(0.03, quality.round < 0.5 ? 0 : 1);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const f = 0.8 + ((i * 37) % 11) / 22;
@@ -199,7 +199,7 @@ export function palms(m: Materials, spots: { x: number; y: number; z: number; s:
   leaves.computeVertexNormals();
 
   const nuts = new Kit();
-  for (let i = 0; i < 9; i++) nuts.add(new THREE.SphereGeometry(0.13, 10, 8), m.nut, [top.x + Math.cos(i * 1.7) * 0.26, top.y - 0.2 - (i % 3) * 0.13, top.z + Math.sin(i * 1.7) * 0.26], [0, 0, 0], [1, 1.2, 1]);
+  for (let i = 0; i < 9; i++) nuts.add(new THREE.SphereGeometry(0.13, sides(10, 5), sides(8, 4)), m.nut, [top.x + Math.cos(i * 1.7) * 0.26, top.y - 0.2 - (i % 3) * 0.13, top.z + Math.sin(i * 1.7) * 0.26], [0, 0, 0], [1, 1.2, 1]);
   const nutGeo = (nuts.build().children[0] as THREE.Mesh).geometry;
 
   const group = new THREE.Group();

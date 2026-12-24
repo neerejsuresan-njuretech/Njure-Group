@@ -31,7 +31,13 @@ Every object is modelled in code in `src/world/props.ts` and drawn live with [th
 
 Each of the six stops also has film-quality pictures in `public/world/photo/`: one wide, one tall, and a small mask of the lamplight for the flicker. They are path-traced (light is followed bounce by bounce, as in film effects) from the same models and the same camera. `src/world/photo.ts` projects each picture back onto the live models. A stop therefore looks like the film render, while the camera, flames, water and leaves still move. Between stops the live 3D takes over.
 
-Devices without WebGL get the pictures alone, one per stop. Visitors with data saver on get the first picture only. The scene lowers its own resolution on slower devices and stops drawing when it is off screen.
+### How it stays quick
+
+- The build writes every page out in full (`src/prerender.tsx`, `vite.config.ts`), so text and picture show before any script runs. `src/world/previews.ts` holds tiny blurred previews that travel inside the page.
+- Pictures come first and follow the scroll straight away. The live 3D is only used on the home page. It starts after the page has loaded, runs in a background worker (`src/world/worker.ts`) and fades in when it is ready, so it can't hold up scrolling.
+- Phones and tablets get a lighter version of the scene (`lite` in `src/world/scene.ts`).
+- Small devices, slow networks, data saver, and devices without a graphics chip or that can't keep up stay with the pictures. Add `?3d=on` or `?3d=off` to the address to try either.
+- Fonts are served from this site.
 
 ### Changing a scene
 
@@ -41,11 +47,13 @@ The pictures must match the models. After moving or changing anything that shows
 2. Run `python3 tools/film/render.py <stop 0-5> <wide|tall> 26 1.0 out.exr`. It needs `pip install bpy` (Blender) and the materials below, in the folder named by `FILM_LIB`.
 3. Run `python3 tools/film/finish.py out.exr out.png mask.png`.
 4. Save the picture and mask as `public/world/photo/<wide|tall>-<stop>.webp` and `...-<stop>-lamp.webp`.
+5. For stop 0, also run `python3 tools/film/light.py`, which adds the flames for the first picture.
 
 Tree and shrub positions, camera stops and lens settings are shared between `src/world/scene.ts` and `tools/film/render.py`. Change them in both.
 
 ### Credits
 
+- Typefaces: Plus Jakarta Sans, Caveat and JetBrains Mono (SIL Open Font License, texts in `src/assets/fonts/`).
 - Live textures (wood, brick, grass, water): the three.js examples (MIT).
 - Film materials: [Filament](https://github.com/google/filament) sample textures (CC0), and rock and ground from [ambientCG](https://ambientcg.com) (CC0) as packaged with [Terrain3D](https://github.com/TokisanGames/Terrain3D).
 - Sky and light: simulated in Blender.

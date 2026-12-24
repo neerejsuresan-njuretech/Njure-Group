@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import type { World } from '../world/scene';
 import { getSeasonalGreeting } from '../lib/season';
 import { normalizeRoutePath } from '../seo/routes';
+import { connectWorld, wants3D, type WorldLink } from '../world/connect';
+import { PREVIEWS } from '../world/previews';
 
-/** Which part of the 3D world sits behind each page */
+/** Which part of the world sits behind each page */
 const PAGE_STATION: Record<string, number> = {
   '/': 0,
   '/about': 0,
@@ -14,17 +15,23 @@ const PAGE_STATION: Record<string, number> = {
   '/contact': 3,
 };
 
-function savesData() {
-  return Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
-}
+const TALL = '(max-aspect-ratio: 17/20)';
+/** The first picture has its flames lit; the live world adds its own */
+const picture = (shape: 'wide' | 'tall', stop: number) => `/world/photo/${shape}-${stop}${stop === 0 ? '-lit' : ''}.webp`;
+const preview = (shape: 'wide' | 'tall', stop: number) => `url(data:image/webp;base64,${PREVIEWS[shape][stop]})`;
 
-function canRun3D() {
-  if (savesData()) return false;
-  try {
-    return Boolean(document.createElement('canvas').getContext('webgl2'));
-  } catch {
-    return false;
+const loaded = new Map<string, Promise<void>>();
+/** Fetches and decodes a picture before it is shown, so it never appears half-drawn. */
+function fetchPicture(stop: number): Promise<void> {
+  const src = picture(window.matchMedia(TALL).matches ? 'tall' : 'wide', stop);
+  let job = loaded.get(src);
+  if (!job) {
+    const img = new Image();
+    img.src = src;
+    job = img.decode().catch(() => { loaded.delete(src); });
+    loaded.set(src, job);
   }
+  return job;
 }
 
 /** Where the visitor is on the home page journey, or null when the world is covered. */
@@ -39,116 +46,129 @@ function readJourney(): number | null {
 }
 
 /**
- * The 3D Kerala backwater behind every page. A photograph of the first stop
- * shows at once and stays in place until the live world is ready. Devices that
- * can't run 3D get the photographs, one per stop. Drawing stops whenever the
- * world is covered by other content or the tab is hidden.
+ * The Kerala backwater behind every page.
+ *
+ * Pictures come first: one is in the page from the start, and they change with
+ * the scroll straight away. On the home page the live 3D world is then built in
+ * a background worker and fades in over them once it is completely ready. If it
+ * can't run, or can't keep up, the pictures simply stay.
  */
 export const WorldBackdrop: React.FC = () => {
   const { pathname } = useLocation();
   const route = normalizeRoutePath(pathname);
   const isHome = route === '/';
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [world, setWorld] = useState<World | null>(null);
-  const [ready, setReady] = useState(false);
-  const [flat, setFlat] = useState(false);
-  const [stop, setStop] = useState(PAGE_STATION[route] ?? 5);
+  const first = PAGE_STATION[route] ?? 5;
+  const host = useRef<HTMLDivElement>(null);
+  const [world, setWorld] = useState<WorldLink | null>(null);
+  // The picture on show, and the one before it while they cross over
+  const [stops, setStops] = useState([first]);
 
+  // Pictures follow the visitor
   useEffect(() => {
-    if (!canRun3D()) {
-      setFlat(true);
-      return;
-    }
-    let cancelled = false;
-    let made: World | null = null;
-    const start = async () => {
-      try {
-        const { createWorld } = await import('../world/scene');
-        if (cancelled || !canvasRef.current) return;
-        const page = PAGE_STATION[normalizeRoutePath(window.location.pathname)] ?? 5;
-        made = await createWorld({
-          canvas: canvasRef.current,
+    let wanted = -1;
+    let gone = false;
+    const show = (stop: number) => {
+      if (stop === wanted) return;
+      wanted = stop;
+      void fetchPicture(stop).then(() => {
+        if (gone || stop !== wanted) return;
+        setStops((s) => (s[s.length - 1] === stop ? s : [s[s.length - 1], stop]));
+        if (isHome && stop < 5) void fetchPicture(stop + 1);
+      });
+    };
+    const update = () => {
+      const station = isHome ? readJourney() : first;
+      if (station !== null) show(Math.round(station));
+    };
+    update();
+    if (isHome && !world) window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      gone = true;
+      window.removeEventListener('scroll', update);
+    };
+  }, [isHome, first, world]);
+
+  // The 3D world, started only once the page itself has finished loading
+  useEffect(() => {
+    if (!isHome || !host.current) return;
+    const { run, force } = wants3D();
+    if (!run) return;
+    const target = host.current;
+    let link: WorldLink | null = null;
+    let timer = 0;
+    const start = () => {
+      link = connectWorld(
+        target,
+        {
+          width: target.clientWidth,
+          height: target.clientHeight,
+          dpr: window.devicePixelRatio || 1,
+          lite: window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768,
           festive: getSeasonalGreeting() !== null,
           still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-          start: readJourney() ?? page,
-          onReady: () => {},
-        });
-        if (cancelled) made.dispose();
-        else setWorld(made);
-      } catch {
-        if (!cancelled) setFlat(true);
-      }
+          start: readJourney() ?? 0,
+          force,
+        },
+        { ready: () => setWorld(link), failed: () => setWorld(null) },
+      );
     };
-    // Let the text appear before the heavier download starts
-    const timer = window.setTimeout(start, 150);
+    const queue = () => { timer = window.setTimeout(start, 400); };
+    if (document.readyState === 'complete') queue();
+    else window.addEventListener('load', queue, { once: true });
     return () => {
-      cancelled = true;
+      window.removeEventListener('load', queue);
       window.clearTimeout(timer);
-      made?.dispose();
+      link?.stop();
+      setWorld(null);
     };
-  }, []);
+  }, [isHome]);
 
+  // Steers the 3D world
   useEffect(() => {
-    if (!world) return;
+    if (!world || !host.current) return;
+    const target = host.current;
     let shown = false;
     const update = () => {
-      if (!isHome) {
-        world.setStation(PAGE_STATION[route] ?? 5, !shown);
-        shown = true;
-        world.setActive(window.scrollY < window.innerHeight);
-        return;
-      }
       const station = readJourney();
-      if (station !== null) world.setStation(station, !shown);
-      shown = station !== null;
-      world.setActive(shown);
+      if (station !== null) world.send({ type: 'station', value: station, jump: !shown });
+      const visible = station !== null && !document.hidden;
+      if (visible !== shown) world.send({ type: 'active', value: visible });
+      shown = visible;
     };
     const onResize = () => {
-      world.resize();
+      world.send({ type: 'resize', width: target.clientWidth, height: target.clientHeight, dpr: window.devicePixelRatio || 1 });
       update();
     };
     const onPointer = (e: PointerEvent) => {
-      if (e.pointerType === 'mouse') world.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+      if (e.pointerType === 'mouse') world.send({ type: 'pointer', x: (e.clientX / window.innerWidth) * 2 - 1, y: (e.clientY / window.innerHeight) * 2 - 1 });
     };
-
     update();
-    if (isHome) world.preload();
-    setReady(true);
+    world.send({ type: 'preload' });
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', onResize);
     window.addEventListener('pointermove', onPointer, { passive: true });
+    document.addEventListener('visibilitychange', update);
     return () => {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointer);
+      document.removeEventListener('visibilitychange', update);
     };
-  }, [world, route, isHome]);
-
-  // Without 3D, change the photograph as the visitor moves along
-  useEffect(() => {
-    if (!flat) return;
-    const update = () => {
-      if (!isHome) setStop(PAGE_STATION[route] ?? 5);
-      else if (!savesData()) {
-        const station = readJourney();
-        if (station !== null) setStop(Math.round(station));
-      }
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, [flat, route, isHome]);
+  }, [world]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 h-lvh z-0 overflow-hidden bg-[#0a0c0c]">
-      <picture key={stop} className={flat ? 'world-photo' : undefined}>
-        <source media="(max-aspect-ratio: 17/20)" srcSet={`/world/photo/tall-${stop}.webp`} />
-        <img src={`/world/photo/wide-${stop}.webp`} alt="" className="absolute inset-0 w-full h-full object-cover scale-[1.08]" />
-      </picture>
-      <canvas
-        ref={canvasRef}
-        className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}
-      />
+    <div
+      aria-hidden="true"
+      className="world-preview pointer-events-none fixed inset-x-0 top-0 h-lvh z-0 overflow-hidden"
+      style={{ '--wide': preview('wide', first), '--tall': preview('tall', first) } as React.CSSProperties}
+    >
+      {stops.map((stop, i) => (
+        <picture key={stop} className={i > 0 ? 'world-photo block absolute inset-0' : 'block absolute inset-0'}>
+          <source media={TALL} srcSet={picture('tall', stop)} />
+          <img src={picture('wide', stop)} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover scale-[1.08]" />
+        </picture>
+      ))}
+      <div ref={host} className={`absolute inset-0 transition-opacity duration-1000 ${world ? 'opacity-100' : 'opacity-0'}`} />
       {!isHome && <div className="absolute inset-0 bg-[#061812]/75" />}
     </div>
   );

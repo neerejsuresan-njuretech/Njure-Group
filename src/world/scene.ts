@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import { Water } from 'three/examples/jsm/objects/Water.js';
-import { Kit, seeded } from './kit';
+import { Kit, quality, seeded } from './kit';
 import { createMaterials } from './materials';
 import { PhotoWorld, type View } from './photo';
 import {
@@ -12,14 +12,21 @@ import {
 type V3 = [number, number, number];
 
 export interface WorldOptions {
-  canvas: HTMLCanvasElement;
+  canvas: HTMLCanvasElement | OffscreenCanvas;
+  /** Size on the page, in CSS pixels, and the screen's pixel ratio */
+  width: number;
+  height: number;
+  dpr: number;
+  /** The light version, for phones and tablets */
+  lite: boolean;
   festive: boolean;
   still: boolean;
   /** The stop to show first */
   start: number;
   /** Extra detail, for the offline film renders only */
   film?: boolean;
-  onReady: () => void;
+  /** Called when the device can't keep up even at the lowest resolution */
+  onSlow?: () => void;
 }
 
 export interface World {
@@ -29,7 +36,7 @@ export interface World {
   preload: () => void;
   setActive: (active: boolean) => void;
   setPointer: (x: number, y: number) => void;
-  resize: () => void;
+  resize: (width: number, height: number, dpr: number) => void;
   dispose: () => void;
 }
 
@@ -78,20 +85,27 @@ function photoView(station: number, portrait: boolean): View {
 }
 
 export async function createWorld(o: WorldOptions): Promise<World> {
-  const coarse = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, powerPreference: 'high-performance' });
+  const coarse = o.lite;
+  quality.round = o.film ? 1 : coarse ? 0.36 : 0.6;
+  const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, antialias: true, powerPreference: coarse ? 'default' : 'high-performance' });
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1.15;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !coarse;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  let ratio = Math.min(window.devicePixelRatio || 1, coarse ? 1.6 : 1.75);
+  let ratio = Math.min(o.dpr, coarse ? 1.5 : 1.75);
   renderer.setPixelRatio(ratio);
 
   const base = `${import.meta.env.BASE_URL}world/`;
   const manager = new THREE.LoadingManager();
-  const textures = new THREE.TextureLoader(manager);
+  // Pictures are decoded off to the side, already turned the way WebGL wants them
+  const images = new THREE.ImageBitmapLoader(manager).setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const load = (name: string, colour = false) => {
-    const t = textures.load(base + name);
+    const t = new THREE.Texture();
+    t.flipY = false;
+    images.load(base + name, (bitmap) => {
+      t.image = bitmap;
+      t.needsUpdate = true;
+    });
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = coarse ? 4 : 8;
     if (colour) t.colorSpace = THREE.SRGBColorSpace;
@@ -102,7 +116,7 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   const haze = new THREE.Color(0.30, 0.17, 0.11);
   scene.fog = new THREE.FogExp2(haze, 0.0105);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 9000);
-  const m = createMaterials(load);
+  const m = createMaterials(load, coarse);
 
   // ---- Sky: the same physically simulated dusk the photographs were taken under
   const skyMap = load('sky.webp');
@@ -144,8 +158,8 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   sunLight.position.copy(SUN).multiplyScalar(100);
   scene.add(sunLight);
   const key = new THREE.SpotLight('#ffd2a0', 100, 24, 0.62, 0.75, 1.7);
-  key.castShadow = true;
-  key.shadow.mapSize.setScalar(coarse ? 512 : 1536);
+  key.castShadow = !coarse;
+  key.shadow.mapSize.setScalar(1024);
   key.shadow.camera.near = 1;
   key.shadow.camera.far = 24;
   key.shadow.bias = -0.0006;
@@ -156,9 +170,9 @@ export async function createWorld(o: WorldOptions): Promise<World> {
 
   // ---- Water
   const water = new Water(new THREE.PlaneGeometry(1000, 1000), {
-    textureWidth: coarse ? 384 : 900,
-    textureHeight: coarse ? 384 : 900,
-    waterNormals: load('water.jpg'),
+    textureWidth: coarse ? 320 : 768,
+    textureHeight: coarse ? 320 : 768,
+    waterNormals: load('water.webp'),
     sunDirection: SUN.clone(),
     sunColor: 0xffa050,
     waterColor: 0x0b1a14,
@@ -211,7 +225,7 @@ export async function createWorld(o: WorldOptions): Promise<World> {
     { x: 24, y: -0.1, z: -99.5, s: 1.08, r: 0.2 }, { x: 10.4, y: -0.1, z: -100, s: 0.9, r: 3 }, { x: 1.6, y: -0.1, z: -133, s: 1, r: 0.3 },
     { x: -8.4, y: -0.1, z: -10, s: 1.05, r: 3.1 }, { x: -11.6, y: -0.1, z: -132, s: 1.12, r: 3.4 },
   ];
-  scene.add(palms(m, near, 5, o.film ? 76 : 30), palms(m, groves[0], 5, o.film ? 44 : 14), palms(m, groves[1], 19, o.film ? 44 : 14));
+  scene.add(palms(m, near, 5, o.film ? 76 : coarse ? 20 : 30), palms(m, groves[0], 5, o.film ? 44 : coarse ? 9 : 14), palms(m, groves[1], 19, o.film ? 44 : coarse ? 9 : 14));
 
   // Small grassy islets under the free-standing palms
   const islet = new Kit();
@@ -225,7 +239,7 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   if (!o.film) {
     const blade: number[] = [];
     const up: number[] = [];
-    for (let i = 0; i < (coarse ? 34 : 64); i++) {
+    for (let i = 0; i < (coarse ? 26 : 44); i++) {
       const a = loose() * 6.283;
       const r = 0.3 * Math.sqrt(loose());
       const h = 0.22 + loose() * 0.34;
@@ -240,7 +254,7 @@ export async function createWorld(o: WorldOptions): Promise<World> {
     tuft.setAttribute('normal', new THREE.Float32BufferAttribute(up, 3));
     const spots: V3[] = [];
     for (const [x, z, s] of islets) {
-      for (let i = 0; i < (coarse ? 26 : 46) * s; i++) {
+      for (let i = 0; i < (coarse ? 20 : 40) * s; i++) {
         const a = loose() * 6.283;
         const r = 0.35 + 0.63 * Math.sqrt(loose());
         // The mound is turned by its own angle, as above
@@ -248,7 +262,7 @@ export async function createWorld(o: WorldOptions): Promise<World> {
         spots.push([x + px * Math.cos(x) + pz * Math.sin(x), -0.12 + 0.42 * Math.sqrt(1 - r * r), z - px * Math.sin(x) + pz * Math.cos(x)]);
       }
     }
-    for (let i = 0; i < (coarse ? 420 : 900); i++) {
+    for (let i = 0; i < (coarse ? 260 : 600); i++) {
       const side = i % 2 ? 1 : -1;
       const z = 20 - loose() * 230;
       const e = 0.15 + loose() * loose() * 5;
@@ -280,7 +294,9 @@ export async function createWorld(o: WorldOptions): Promise<World> {
     const n = new THREE.Vector3(Math.cos(a) * ring, y, Math.sin(a) * ring);
     const c = n.clone().multiplyScalar(0.62 + any() * 0.4 + 0.12 * Math.sin(a * 3));
     const u = new THREE.Vector3(any() - 0.5, any() - 0.2, any() - 0.5).normalize();
-    const w = u.clone().cross(n).normalize().multiplyScalar(0.062);
+    // Phones get half the leaves, a little larger
+    if (coarse && i % 2) continue;
+    const w = u.clone().cross(n).normalize().multiplyScalar(coarse ? 0.09 : 0.062);
     const tip = c.clone().addScaledVector(u, 0.25);
     const back = c.clone().addScaledVector(u, -0.09);
     for (const v of [back, c.clone().add(w), tip, back, tip, c.clone().sub(w)]) {
@@ -418,7 +434,7 @@ export async function createWorld(o: WorldOptions): Promise<World> {
     overlays.push(hung);
   }
 
-  let lens = fit((o.canvas.clientWidth || window.innerWidth) / (o.canvas.clientHeight || window.innerHeight));
+  let lens = fit(o.width / o.height);
 
   // ---- Flames and glows, always facing the camera
   const quad = new THREE.PlaneGeometry(1, 1);
@@ -474,11 +490,14 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   const lampHalo = sprites(glows.length, (i) => ({ p: glows[i].pos, s: glows[i].size, c: new THREE.Color(glows[i].colour) }), halo);
 
   // ---- Photographs, projected onto the models
-  const pictures = new THREE.TextureLoader();
+  const pictures = new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const photo = new PhotoWorld(
     renderer,
     scene,
-    (name) => pictures.loadAsync(`${base}photo/${lens.portrait ? 'tall' : 'wide'}-${name}`).then((t) => {
+    (name) => pictures.loadAsync(`${base}photo/${lens.portrait ? 'tall' : 'wide'}-${name}`).then((bitmap) => {
+      const t = new THREE.Texture(bitmap);
+      t.flipY = false;
+      t.needsUpdate = true;
       t.generateMipmaps = false;
       t.minFilter = THREE.LinearFilter;
       return t;
@@ -497,6 +516,29 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   });
   photo.attachShader(sky.material, '(modelMatrix * vec4(position, 1.)).xyz', 'vec2(0.)', 1.);
   photo.attachShader(water.material as THREE.ShaderMaterial, 'worldPosition.xyz', 'surfaceNormal.xz * vec2(.007, .016) * clamp(9. / length(eye - worldPosition.xyz), .1, 1.1)', 2.);
+  // Phones reflect outlines and sky only, all drawn with one simple shader
+  const outline = coarse
+    ? new THREE.ShaderMaterial({
+        side: THREE.DoubleSide,
+        uniforms: { map: { value: skyMap } },
+        vertexShader: `varying vec3 ray; void main(){ vec4 p = vec4(position, 1.);
+          #ifdef USE_INSTANCING
+            p = instanceMatrix * p;
+          #endif
+          p = modelMatrix * p; ray = p.xyz - cameraPosition; gl_Position = projectionMatrix * viewMatrix * p; }`,
+        fragmentShader: `varying vec3 ray; uniform sampler2D map; void main(){
+          float far = length(ray); vec3 v = ray / far; float side = atan(v.x, -v.z) / 6.2831853 + .5;
+          vec3 c = far > 3000. ? texture2D(map, vec2(side, clamp(asin(clamp(v.y, -1., 1.)) / 1.5707963, .004, .998))).rgb
+            : mix(vec3(.16, .11, .08), texture2D(map, vec2(side, .03)).rgb * .9, 1. - exp(-max(0., far - 10.) * .012));
+          gl_FragColor = vec4(pow(c, vec3(2.6)) * vec3(1.05, .98, .9), 1.); }`,
+      })
+    : null;
+  // Too fine to notice in rippled water
+  const small: THREE.Object3D[] = [];
+  scene.traverse((x) => {
+    const mat = (x as THREE.Mesh).material as THREE.Material | undefined;
+    if (mat && (mat.name === 'blade' || mat === m.nut || x.name === 'flowers')) small.push(x);
+  });
   const reflect = water.onBeforeRender;
   water.onBeforeRender = (...args) => {
     // A photograph has its own reflections: nothing to draw
@@ -505,7 +547,18 @@ export async function createWorld(o: WorldOptions): Promise<World> {
     const wb = photo.b.weight.value;
     photo.a.weight.value = photo.b.weight.value = 0;
     sky.material.uniforms.linear.value = 1;
+    small.forEach((x) => { x.visible = false; });
+    const shown = outline ? overlays.map((x) => x.visible) : [];
+    if (outline) {
+      overlays.forEach((x) => { x.visible = false; });
+      scene.overrideMaterial = outline;
+    }
     reflect.apply(water, args);
+    if (outline) {
+      scene.overrideMaterial = null;
+      overlays.forEach((x, i) => { x.visible = shown[i]; });
+    }
+    small.forEach((x) => { x.visible = true; });
     sky.material.uniforms.linear.value = 0;
     photo.a.weight.value = wa;
     photo.b.weight.value = wb;
@@ -518,8 +571,8 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   const eased = new THREE.Vector2();
   const look = new THREE.Vector3();
   const mix = (a: V3, b: V3, t: number, out: THREE.Vector3) => out.set(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
-  let width = 1;
-  let height = 1;
+  let width = o.width;
+  let height = o.height;
 
   function frameCamera(time: number) {
     const i = Math.min(SHOTS.length - 2, Math.max(0, Math.floor(current)));
@@ -573,8 +626,6 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   }
 
   function resize() {
-    width = o.canvas.clientWidth || window.innerWidth;
-    height = o.canvas.clientHeight || window.innerHeight;
     camera.aspect = width / height;
     const next = fit(camera.aspect);
     if (next.portrait !== lens.portrait) {
@@ -628,27 +679,31 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   let frames = 0;
   function loop(now: number) {
     raf = requestAnimationFrame(loop);
+    // Standing at a stop only the flames and leaves move, so half the frames are enough
+    const resting = photo.covered && Math.abs(target - current) < 0.002;
+    if (resting && now - last < 30) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     clock += dt;
     draw(clock, dt);
     // Lower the resolution on devices that can't keep up
-    if (++frames > 40) {
+    if (!resting && ++frames > 40) {
       slow = slow * 0.95 + (dt > 0.024 ? 0.05 : 0);
       if (slow > 0.55 && ratio > 0.7) {
         ratio = Math.max(0.7, ratio * 0.82);
         slow = 0;
         frames = 0;
         resize();
+      } else if (slow > 0.8 && ratio <= 0.7 && frames > 160 && dt > 0.05) {
+        o.onSlow?.();
       }
     }
   }
   const sync = () => {
-    const run = active && !document.hidden && !o.still;
+    const run = active && !o.still;
     if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
     if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
   };
-  document.addEventListener('visibilitychange', sync);
 
   await Promise.all([
     env,
@@ -660,10 +715,10 @@ export async function createWorld(o: WorldOptions): Promise<World> {
   target = current = o.start;
   resize();
   if (import.meta.env.DEV) Object.assign(window, { worldInfo: renderer.info, worldScene: scene, worldShots: SHOTS, worldPlaces: PLACES, worldFlames: flames, worldSun: SUN });
-  draw(0, 0);
+  // Let the graphics driver prepare every shader in the background before the first frame
+  await renderer.compileAsync(scene, camera);
   await photo.request(Math.round(o.start)).catch(() => { failed.add(Math.round(o.start)); });
   draw(0, 0);
-  o.onReady();
 
   return {
     setStation(value, jump = false) {
@@ -675,11 +730,15 @@ export async function createWorld(o: WorldOptions): Promise<World> {
     preload() { everything = true; fetchPhotos(); },
     setActive(value) { active = value; sync(); },
     setPointer(x, y) { pointer.set(x, y); },
-    resize,
+    resize(w, h, dpr) {
+      width = w;
+      height = h;
+      ratio = Math.min(ratio, dpr);
+      resize();
+    },
     dispose() {
       active = false;
       sync();
-      document.removeEventListener('visibilitychange', sync);
       scene.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
         mesh.geometry?.dispose();

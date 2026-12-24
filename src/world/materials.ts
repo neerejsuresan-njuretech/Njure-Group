@@ -15,17 +15,19 @@ function speckle(c: CanvasRenderingContext2D, w: number, h: number, base: string
   c.globalAlpha = 1;
 }
 
-export function createMaterials(load: (name: string, colour?: boolean) => THREE.Texture) {
-  const wood = load('wood.jpg', true);
-  const woodBump = load('wood-bump.jpg');
-  for (const t of [wood, woodBump]) t.repeat.set(0.35, 0.7);
-  const brick = load('brick.jpg', true);
-  const brickBump = load('brick-bump.jpg');
-  for (const t of [brick, brickBump]) t.repeat.set(0.62, 0.42);
-  const grass = load('grass.jpg', true);
+/** `lite` leaves out surface relief and lacquer: fewer shader programs, so phones start sooner. */
+export function createMaterials(load: (name: string, colour?: boolean) => THREE.Texture, lite = false) {
+  const wood = load('wood.webp', true);
+  const woodBump = lite ? null : load('wood-bump.webp');
+  for (const t of [wood, woodBump]) t?.repeat.set(0.35, 0.7);
+  const brick = load('brick.webp', true);
+  const brickBump = lite ? null : load('brick-bump.webp');
+  for (const t of [brick, brickBump]) t?.repeat.set(0.62, 0.42);
+  const grass = load('grass.webp', true);
 
-  const stone = canvasTexture(1024, 1024, (c) => {
-    speckle(c, 1024, 1024, '#7d756b', ['#4f4a45', '#a39a8c', '#c2b8a6', '#3a3633', '#8b7d6c'], 26000, 2.6);
+  const grain = lite ? 512 : 1024;
+  const stone = canvasTexture(grain, grain, (c) => {
+    speckle(c, grain, grain, '#7d756b', ['#4f4a45', '#a39a8c', '#c2b8a6', '#3a3633', '#8b7d6c'], lite ? 6500 : 26000, 2.6);
   });
   stone.repeat.set(0.4, 0.4);
 
@@ -57,8 +59,8 @@ export function createMaterials(load: (name: string, colour?: boolean) => THREE.
     }
   };
   const cloth = canvasTexture(512, 1024, clothDraw('colour'));
-  const clothMetal = canvasTexture(512, 1024, clothDraw('metal'), false);
-  const clothBump = canvasTexture(512, 1024, clothDraw('bump'), false);
+  const clothMetal = lite ? null : canvasTexture(512, 1024, clothDraw('metal'), false);
+  const clothBump = lite ? null : canvasTexture(512, 1024, clothDraw('bump'), false);
 
   const cane = canvasTexture(256, 256, (c) => {
     c.fillStyle = '#6a4c26'; c.fillRect(0, 0, 256, 256);
@@ -78,8 +80,22 @@ export function createMaterials(load: (name: string, colour?: boolean) => THREE.
     c.fillRect(0, 196, 256, 60); c.fillRect(24, 120, 60, 80); c.fillRect(180, 96, 44, 104);
   });
 
-  const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o);
-  const phys = (o: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(o);
+  const std = (o: THREE.MeshStandardMaterialParameters) => {
+    const p = { ...o };
+    if (lite) {
+      delete p.bumpMap;
+      delete p.bumpScale;
+      p.side = THREE.DoubleSide;
+    }
+    return new THREE.MeshStandardMaterial(p);
+  };
+  const phys = ({ clearcoat, clearcoatRoughness, sheen, sheenRoughness, sheenColor, specularIntensity, ...o }: THREE.MeshPhysicalMaterialParameters) => {
+    if (!lite) return new THREE.MeshPhysicalMaterial(Object.fromEntries(Object.entries({ clearcoat, clearcoatRoughness, sheen, sheenRoughness, sheenColor, specularIntensity, ...o }).filter(([, v]) => v !== undefined)));
+    const flat = std(o);
+    if (!flat.metalnessMap && specularIntensity !== undefined) flat.roughness = 1;
+    if (sheen) flat.metalness = 0;
+    return flat;
+  };
 
   const all = {
     wood: std({ map: wood, bumpMap: woodBump, bumpScale: 1.4, color: '#8a5a36', roughness: 0.58 }),

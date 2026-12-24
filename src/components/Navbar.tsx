@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NjureEmblem } from './Logo';
-import { getSeasonalGreeting } from '../lib/season';
+import { useSeason } from '../lib/useSeason';
 
 const FAIRY_BULBS = [
   { x: 40, color: '#fbbf24', delay: '0s' },
@@ -24,7 +24,7 @@ const FAIRY_BULBS = [
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const isFestive = getSeasonalGreeting() !== null;
+  const isFestive = useSeason() !== null;
 
   const navLinks = [
     { label: 'Home', path: '/' },

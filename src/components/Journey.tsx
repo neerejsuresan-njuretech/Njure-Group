@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ExternalLink } from 'lucide-react';
 import { VERTICALS } from '../data/verticals';
-import { getSeasonalGreeting } from '../lib/season';
+import { useSeason } from '../lib/useSeason';
 
 const primary =
   'inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-red-700 hover:bg-red-600 rounded-lg shadow-lg shadow-black/40 active:scale-[0.98] transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-amber-400';
@@ -27,7 +27,7 @@ const Stop: React.FC<{ station: number; side: 'left' | 'right'; labelledBy: stri
 );
 
 export const Journey: React.FC = () => {
-  const greeting = getSeasonalGreeting();
+  const greeting = useSeason();
 
   return (
     <>
