@@ -14,8 +14,12 @@ import {
 import { VERTICALS } from '../data/verticals';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { FAQ } from '../components/FAQ';
+import { ScribbleItFeature } from '../components/ScribbleItFeature';
+import { getSeasonalGreeting } from '../lib/season';
 
 export const HomePage: React.FC = () => {
+  const greeting = getSeasonalGreeting();
+
   return (
     <div className="bg-transparent bg-corporate-canvas">
 
@@ -29,8 +33,12 @@ export const HomePage: React.FC = () => {
 
               {/* Clean Unboxed Kicker with Festive Greeting */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-amber-300">
-                <span>Season&apos;s Greetings from Kerala</span>
-                <span className="text-amber-200/30" aria-hidden="true">·</span>
+                {greeting && (
+                  <>
+                    <span>{greeting.kicker}</span>
+                    <span className="text-amber-200/30" aria-hidden="true">·</span>
+                  </>
+                )}
                 <span className="text-emerald-200/90">Diversified Enterprise Ecosystem</span>
                 <span className="text-amber-200/30" aria-hidden="true">·</span>
                 <span className="font-script text-base text-amber-200 tracking-wide">
@@ -123,7 +131,7 @@ export const HomePage: React.FC = () => {
                       </a>
                     </div>
                     <p className="text-xs text-slate-300 mt-1 leading-snug">
-                      ITSM workflow automation (ScribbleIT) &amp; low-latency conversational voice AI.
+                      Open-source IT management (SCRIBBLE-IT), voice AI &amp; remote business operations.
                     </p>
                   </div>
 
@@ -428,7 +436,8 @@ export const HomePage: React.FC = () => {
                   )}
 
                   <Link
-                    to="/verticals/"
+                    to={`/verticals/#${vertical.id}`}
+                    aria-label={`Read full brief: ${vertical.name}`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-amber-200 transition-colors"
                   >
                     <span>Read Full Brief</span>
@@ -442,6 +451,8 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      <ScribbleItFeature />
+
       {/* FREQUENTLY ASKED QUESTIONS SECTION */}
       <FAQ />
 
@@ -450,7 +461,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
 
           <div className="text-xs font-semibold tracking-wider text-amber-300">
-            Our Human Promise · Season&apos;s Greetings
+            Our Human Promise
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight [text-wrap:balance]">

@@ -15,7 +15,7 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   prefix = '',
   decimals = 0,
 }) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(end);
   const [hasStarted, setHasStarted] = useState(false);
   const elementRef = useRef<HTMLSpanElement>(null);
 
@@ -23,6 +23,7 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !hasStarted) {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
           setHasStarted(true);
         }
       },

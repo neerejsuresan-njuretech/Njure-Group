@@ -2,8 +2,11 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ExternalLink, MapPin, Mail, Phone } from 'lucide-react';
 import { NjureEmblem } from './Logo';
+import { getSeasonalGreeting } from '../lib/season';
 
 export const Footer: React.FC = () => {
+  const greeting = getSeasonalGreeting();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -112,7 +115,24 @@ export const Footer: React.FC = () => {
                     <ExternalLink className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-xs text-slate-400 mt-0.5">
-                    tech.njuregroup.in · ScribbleIT ITSM &amp; Voice AI
+                    tech.njuregroup.in · Remote Operations &amp; Voice AI
+                  </span>
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="https://scribbleit.njuregroup.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
+                >
+                  <div className="flex items-center justify-between text-amber-200 group-hover:text-amber-100 font-medium">
+                    <span>SCRIBBLE-IT</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </div>
+                  <span className="text-xs text-slate-400 mt-0.5">
+                    scribbleit.njuregroup.in · Open-Source IT Management
                   </span>
                 </a>
               </li>
@@ -136,7 +156,7 @@ export const Footer: React.FC = () => {
 
               <li>
                 <Link
-                  to="/verticals/"
+                  to="/verticals/#dozo"
                   className="flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
                 >
                   <div className="flex items-center justify-between text-emerald-300 font-medium">
@@ -151,7 +171,7 @@ export const Footer: React.FC = () => {
 
               <li>
                 <Link
-                  to="/verticals/"
+                  to="/verticals/#b-plus-energies"
                   className="flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
                 >
                   <div className="flex items-center justify-between text-rose-300 font-medium">
@@ -175,9 +195,9 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <span className="font-script text-base text-amber-200/90">
-              Merry Christmas &amp; Warm Wishes from Kerala
-            </span>
+            {greeting && (
+              <span className="font-script text-base text-amber-200/90">{greeting.footer}</span>
+            )}
 
             <button
               onClick={scrollToTop}

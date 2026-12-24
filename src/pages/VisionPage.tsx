@@ -76,8 +76,9 @@ export const VisionPage: React.FC = () => {
               </div>
               <p className="text-sm text-slate-200 leading-relaxed">
                 Through Dozo, we openly challenge the exploitative model of modern aggregator platforms.
-                We ensure local electricians, plumbers, and small neighborhood trades retain more than 92%
-                of their service fees with instantaneous escrow releases and transparent rating accountability.
+                The platform, now in development, is designed so that local electricians, plumbers, and small
+                neighborhood trades keep more than 92% of their service fees, with fast escrow releases and
+                transparent ratings.
               </p>
             </div>
 

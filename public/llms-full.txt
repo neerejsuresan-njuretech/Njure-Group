@@ -26,8 +26,8 @@ The enterprise operates on the foundational conviction that technology must upho
 
 ### A. Njure Tech (Enterprise Solutions & Voice AI)
 - **Portal**: https://tech.njuregroup.in
-- **Core Product**: ScribbleIT — an enterprise-grade IT Service Management (ITSM) platform featuring predictive incident routing, automated root-cause discovery, and zero-trust security postures.
-- **Voice AI Architecture**: Sub-300ms ultra-low latency conversational AI engines capable of processing regional Malayalam, Hindi, and English accents with high fidelity for automated customer operations and public service helplines.
+- **Core Product**: SCRIBBLE-IT (https://scribbleit.njuregroup.in) — a free, open-source (AGPL-3.0) IT Service Management (ITSM) platform featuring predictive incident routing, automated root-cause discovery, and zero-trust security postures.
+- **Voice AI Architecture**: Low-latency conversational AI engines capable of processing regional Malayalam, Hindi, and English accents with high fidelity for automated customer operations and public service helplines.
 - **Cloud Engineering**: Sovereign cloud architectures designed for Indian enterprise data compliance, high-availability multi-region failover, and audited microservice fabrics.
 
 ### B. Vastrathalam (Handloom Heritage & Ethical Commerce)
@@ -37,10 +37,10 @@ The enterprise operates on the foundational conviction that technology must upho
 - **Traceability**: Cryptographically verified handloom authenticity certificates accompanying every textile, guaranteeing genuine zari and certified natural organic cotton threads.
 
 ### C. Dozo (Hyperlocal Service Marketplace)
-- **Portal**: https://dozo.njuregroup.in
+- **Status**: In development, not yet launched
 - **Focus**: Neighborhood tradespeople — electricians, plumbers, carpenters, masonry artisans, and domestic repair specialists.
-- **Fair Commission Charter**: Guarantees service partners retain over 92% of their service fees, compared to 25–40% extracted by legacy gig conglomerates.
-- **Architecture**: 5-kilometer hyper-localized geofenced dispatch algorithm that minimizes deadhead transit times and reduces carbon emissions. Digital escrow settlements disburse funds within 15 minutes of job verification.
+- **Fair Commission Charter**: Designed so that service partners keep over 92% of their service fees, compared to 25–40% extracted by legacy gig conglomerates.
+- **Architecture**: 5-kilometer hyper-localized geofenced dispatch algorithm that minimizes deadhead transit times and reduces carbon emissions. Digital escrow settlements are planned to disburse funds within 15 minutes of job verification.
 
 ### D. B+ Energies (Sustainable Mobility Engineering)
 - **Focus**: Parallel hybrid motorcycle powertrains for mass-market two-wheelers.

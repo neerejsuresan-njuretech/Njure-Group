@@ -26,23 +26,23 @@ export const VERTICALS: VerticalData[] = [
     humanMission:
       'We believe world-class technology should enrich communities, creating high-value engineering careers right here in Kerala while building software that removes workplace burnout.',
     summary:
-      'Enterprise cloud infrastructure, automated ITSM workflows through ScribbleIT, and conversational voice AI that empowers customer teams.',
+      'Open-source IT service management with SCRIBBLE-IT, conversational voice AI, and remote customer support and back-office operations.',
     description:
-      'Njure Tech is founded on the conviction that high-tier software engineering does not require migrating away from loved ones and hometowns. Operating from Kozhikode, our engineers build resilient enterprise architectures, modern IT service management workflows with ScribbleIT, and low-latency voice AI agents designed to handle repetitive customer friction so human teams can focus on empathy and meaningful problem solving.',
+      'Njure Tech is founded on the conviction that high-tier software engineering does not require migrating away from loved ones and hometowns. Operating from Kozhikode, our engineers build resilient enterprise architectures, modern IT service management workflows with SCRIBBLE-IT, and low-latency voice AI agents designed to handle repetitive customer friction so human teams can focus on empathy and meaningful problem solving.',
     externalLink: 'https://tech.njuregroup.in',
     externalLinkLabel: 'tech.njuregroup.in',
     status: 'Operational',
     accentColor: '#38bdf8',
     iconName: 'Server',
     keyInitiatives: [
-      'ScribbleIT ITSM Workflow Automation',
+      'SCRIBBLE-IT Open-Source IT Management',
       'Conversational Voice AI & Empathy-First Support',
       'Resilient Cloud Infrastructure & Data Sovereignty',
-      '24/7 Global Managed Services & BPO Excellence'
+      'Remote Customer Support, Back-Office & E-Commerce Operations'
     ],
     metrics: [
       { label: 'Uptime Reliability', value: '99.98%' },
-      { label: 'ITSM Engine', value: 'ScribbleIT' },
+      { label: 'ITSM Engine', value: 'SCRIBBLE-IT' },
       { label: 'Voice AI Latency', value: '<450ms' }
     ],
     impactStories: [
@@ -57,8 +57,8 @@ export const VERTICALS: VerticalData[] = [
     ],
     domainFeatures: [
       {
-        title: 'ScribbleIT ITSM Workflows',
-        desc: 'An intuitive IT Service Management suite that replaces clunky legacy ticket queues with automated, human-friendly routing.'
+        title: 'SCRIBBLE-IT ITSM Workflows',
+        desc: 'A free, open-source IT Service Management platform covering incidents, requests, changes, assets and access in one place.'
       },
       {
         title: 'Conversational Voice AI',
@@ -132,7 +132,7 @@ export const VERTICALS: VerticalData[] = [
     summary:
       'A proposed hyperlocal marketplace and dignified gig-work platform connecting local households with trusted neighborhood specialists.',
     description:
-      'Too many gig workers and local service trades are trapped in asymmetric platforms with hidden penalties, unpredictable wages, and faceless algorithms. Dozo reimagines the hyperlocal economy around dignity, mutual respect, and neighborhood trust. When a family needs an emergency electrical fix, an appliance repair, or artisan produce, Dozo pairs them with verified local professionals with zero commission gouging and prompt digital escrow payouts.',
+      'Too many gig workers and local service trades are trapped in asymmetric platforms with hidden penalties, unpredictable wages, and faceless algorithms. Dozo reimagines the hyperlocal economy around dignity, mutual respect, and neighborhood trust. When a family needs an emergency electrical fix, an appliance repair, or artisan produce, Dozo is being built to pair them with verified local professionals, with fair commissions and prompt digital escrow payouts.',
     status: 'In Development',
     accentColor: '#34d399',
     iconName: 'MapPin',
@@ -143,7 +143,7 @@ export const VERTICALS: VerticalData[] = [
       'Community Verification & Mutual Trust Badges'
     ],
     metrics: [
-      { label: 'Worker Earnings Retained', value: '92%+' },
+      { label: 'Target Earnings Retained', value: '92%+' },
       { label: 'Target Service Match', value: '<5 Mins' },
       { label: 'Community Focus', value: 'Neighborhood First' }
     ],

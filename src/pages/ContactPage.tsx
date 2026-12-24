@@ -70,8 +70,6 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
     try {
       const link = document.createElement('a');
       link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -248,11 +246,11 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                     <CheckCircle2 className="w-10 h-10" />
                   </div>
                   <h3 className="text-2xl font-bold text-white">
-                    Inquiry Formatted for info@njuregroup.in
+                    One more step: send the email
                   </h3>
                   <p className="text-sm text-slate-200 max-w-md leading-relaxed">
-                    Thank you, <strong className="text-white">{formData.name}</strong>. Your corporate message regarding{' '}
-                    <span className="text-amber-300 font-medium">{formData.vertical}</span> has been prepared and linked to our corporate desk.
+                    Thank you, <strong className="text-white">{formData.name}</strong>. We&apos;ve prepared your message about{' '}
+                    <span className="text-amber-300 font-medium">{formData.vertical}</span> in your email app. It reaches us only after you press Send there. If no app opened, copy the text and email it to us.
                   </p>
 
                   <div className="p-4 rounded-xl bg-white/[0.04] border border-amber-200/15 w-full max-w-md text-left text-xs text-slate-300 space-y-1.5">
@@ -269,7 +267,7 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                         className="w-full sm:w-1/2 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-red-700 hover:bg-red-600 rounded-lg shadow-lg transition-colors"
                       >
                         <Mail className="w-4 h-4" />
-                        <span>Launch Mail App</span>
+                        <span>Open Email App</span>
                       </a>
                     )}
                     <button
@@ -301,11 +299,15 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                   </div>
 
                   <div>
-                    <label htmlFor="name" className="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-1.5">
+                    <label htmlFor="name" className="block text-xs font-medium tracking-wider text-slate-300 mb-1.5">
                       Your Full Name <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="name"
+                      autoComplete="name"
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'name-error' : undefined}
                       type="text"
                       value={formData.name}
                       onChange={(e) => {
@@ -318,7 +320,7 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                       }`}
                     />
                     {errors.name && (
-                      <p className="text-xs text-rose-400 mt-1">{errors.name}</p>
+                      <p id="name-error" role="alert" className="text-xs text-rose-400 mt-1">{errors.name}</p>
                     )}
                   </div>
 
@@ -328,6 +330,10 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                     </label>
                     <input
                       id="email"
+                      autoComplete="email"
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'email-error' : undefined}
                       type="email"
                       value={formData.email}
                       onChange={(e) => {
@@ -340,7 +346,7 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                       }`}
                     />
                     {errors.email && (
-                      <p className="text-xs text-rose-400 mt-1">{errors.email}</p>
+                      <p id="email-error" role="alert" className="text-xs text-rose-400 mt-1">{errors.email}</p>
                     )}
                   </div>
 
@@ -350,6 +356,7 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                     </label>
                     <input
                       id="org"
+                      autoComplete="organization"
                       type="text"
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
@@ -383,6 +390,9 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                     </label>
                     <textarea
                       id="message"
+                      aria-required="true"
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'message-error' : undefined}
                       rows={4}
                       value={formData.message}
                       onChange={(e) => {
@@ -395,7 +405,7 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                       }`}
                     />
                     {errors.message && (
-                      <p className="text-xs text-rose-400 mt-1">{errors.message}</p>
+                      <p id="message-error" role="alert" className="text-xs text-rose-400 mt-1">{errors.message}</p>
                     )}
                   </div>
 
@@ -409,13 +419,13 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                         <span>Preparing Email...</span>
                       ) : (
                         <>
-                          <span>Transmit Corporate Inquiry</span>
+                          <span>Continue in Email App</span>
                           <Send className="w-4 h-4" />
                         </>
                       )}
                     </button>
                     <p className="text-[11px] text-center text-slate-400">
-                      Submitting compiles and opens this inquiry addressed to <strong className="text-slate-200">info@njuregroup.in</strong>.
+                      This opens your email app with the message ready to send to <strong className="text-slate-200">info@njuregroup.in</strong>.
                     </p>
                   </div>
                 </form>

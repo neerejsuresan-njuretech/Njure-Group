@@ -150,7 +150,7 @@ export const AboutPage: React.FC = () => {
                 Technical Sovereignty
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                We engineer and own our fundamental platforms—from ScribbleIT ITSM to battery management
+                We engineer and own our fundamental platforms—from SCRIBBLE-IT ITSM to battery management
                 firmware—avoiding shallow white-labeling.
               </p>
             </div>

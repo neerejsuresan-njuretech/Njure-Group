@@ -53,7 +53,7 @@ export const CareersPage: React.FC = () => {
       category: 'Engineering',
       location: 'Kozhikode, Kerala (Hybrid)',
       type: 'Full-time',
-      desc: 'Architect next-generation ITSM orchestration modules for ScribbleIT, low-latency conversational voice AI pipelines, and enterprise-grade distributed systems.',
+      desc: 'Architect next-generation ITSM orchestration modules for SCRIBBLE-IT, low-latency conversational voice AI pipelines, and enterprise-grade distributed systems.',
       highlights: ['React & Node.js / TypeScript', 'Distributed Systems & WebSockets', 'Voice AI Latency Optimization']
     },
     {
@@ -133,8 +133,6 @@ Contact: +91 8281877050 | info@njuregroup.in`;
     try {
       const link = document.createElement('a');
       link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -283,7 +281,7 @@ CC: neerej.suresan.s@gmail.com`;
                       : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  {cat === 'All' ? 'All Roles (4)' : cat}
+                  {cat === 'All' ? `All Roles (${openRoles.length})` : cat}
                 </button>
               ))}
             </div>
@@ -353,7 +351,7 @@ CC: neerej.suresan.s@gmail.com`;
           <div className="space-y-1 text-center sm:text-left">
             <div className="text-xs font-semibold uppercase tracking-wider text-amber-300 flex items-center justify-center sm:justify-start gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Direct Executive Transmission</span>
+              <span>Apply by Email</span>
             </div>
             <p className="text-sm text-slate-200">
               Prefer writing via your own email client? Send your resume and portfolio directly to:
@@ -403,11 +401,11 @@ CC: neerej.suresan.s@gmail.com`;
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="text-2xl font-bold text-white">
-                Application Formatted &amp; Linked to Mail
+                One more step: send the email
               </h3>
               <p className="text-xs sm:text-sm text-slate-200 max-w-md leading-relaxed">
-                Thank you, <strong className="text-white">{formData.name}</strong>. Your talent profile for{' '}
-                <span className="text-amber-300 font-semibold">{formData.role}</span> has been structured and linked to our careers inbox.
+                Thank you, <strong className="text-white">{formData.name}</strong>. We&apos;ve prepared your application for{' '}
+                <span className="text-amber-300 font-semibold">{formData.role}</span> in your email app. It reaches us only after you press Send there, so attach your resume first.
               </p>
 
               {/* Prefilled destination confirmation card */}
@@ -431,8 +429,6 @@ CC: neerej.suresan.s@gmail.com`;
                 {mailtoLink && (
                   <a
                     href={mailtoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="w-full sm:w-1/2 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-semibold text-white bg-red-700 hover:bg-red-600 rounded-lg shadow-lg hover:shadow-red-900/30 transition-all cursor-pointer"
                   >
                     <Mail className="w-4 h-4" />
@@ -489,6 +485,7 @@ CC: neerej.suresan.s@gmail.com`;
                 </label>
                 <input
                   id="applicant-name-input"
+                  autoComplete="name"
                   type="text"
                   required
                   value={formData.name}
@@ -505,6 +502,7 @@ CC: neerej.suresan.s@gmail.com`;
                   </label>
                   <input
                     id="applicant-email-input"
+                  autoComplete="email"
                     type="email"
                     required
                     value={formData.email}
@@ -520,6 +518,7 @@ CC: neerej.suresan.s@gmail.com`;
                   </label>
                   <input
                     id="applicant-phone-input"
+                  autoComplete="tel"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -580,7 +579,7 @@ CC: neerej.suresan.s@gmail.com`;
                     <span>Preparing Application Email...</span>
                   ) : (
                     <>
-                      <span>Transmit Application</span>
+                      <span>Continue in Email App</span>
                       <Send className="w-4 h-4" />
                     </>
                   )}

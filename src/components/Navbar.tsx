@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NjureEmblem } from './Logo';
+import { getSeasonalGreeting } from '../lib/season';
 
 const FAIRY_BULBS = [
   { x: 40, color: '#fbbf24', delay: '0s' },
@@ -23,6 +24,7 @@ const FAIRY_BULBS = [
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const isFestive = getSeasonalGreeting() !== null;
 
   const navLinks = [
     { label: 'Home', path: '/' },
@@ -57,13 +59,14 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-emerald-100/80">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-7 text-sm font-medium text-emerald-100/80">
             {navLinks.map((link) => {
               const isActive = currentPath === normalize(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`transition-colors py-1 cursor-pointer whitespace-nowrap shrink-0 relative ${
                     isActive
                       ? 'text-amber-200 font-semibold after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-amber-400'
@@ -92,6 +95,7 @@ export const Navbar: React.FC = () => {
               className="lg:hidden p-2 text-emerald-100/80 hover:text-white rounded-lg border border-amber-200/15 hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -100,8 +104,8 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Subtle Festive Fairy-Light Wire tucked right along the bottom edge (zero layout height) */}
-      <div
+      {/* Festive fairy lights along the bottom edge, in season only */}
+      {isFestive && <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-3 inset-x-0 h-3.5 overflow-hidden"
       >
@@ -133,18 +137,19 @@ export const Navbar: React.FC = () => {
             />
           ))}
         </svg>
-      </div>
+      </div>}
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-amber-200/15 bg-[#061812] px-4 pt-3 pb-6 space-y-3">
-          <nav className="flex flex-col space-y-1">
+        <div id="mobile-menu" className="lg:hidden border-b border-amber-200/15 bg-[#061812] px-4 pt-3 pb-6 space-y-3">
+          <nav aria-label="Main" className="flex flex-col space-y-1">
             {navLinks.map((link) => {
               const isActive = currentPath === normalize(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={closeMobile}
                   className={`flex items-center justify-between px-3 py-2.5 text-base rounded-md transition-colors ${
                     isActive
