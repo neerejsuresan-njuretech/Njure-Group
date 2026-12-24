@@ -26,45 +26,8 @@ export function createMaterials(load: (name: string, colour?: boolean) => THREE.
 
   const stone = canvasTexture(1024, 1024, (c) => {
     speckle(c, 1024, 1024, '#7d756b', ['#4f4a45', '#a39a8c', '#c2b8a6', '#3a3633', '#8b7d6c'], 26000, 2.6);
-    c.strokeStyle = 'rgba(24,20,18,.85)';
-    c.lineWidth = 7;
-    for (let y = 0; y <= 1024; y += 256) {
-      c.beginPath(); c.moveTo(0, y); c.lineTo(1024, y); c.stroke();
-      for (let x = (y / 256) % 2 ? 170 : 0; x <= 1024; x += 341) {
-        c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 256); c.stroke();
-      }
-    }
   });
   stone.repeat.set(0.4, 0.4);
-
-  // Overlapping terracotta roof tiles
-  const tileDraw = (bump: boolean) => (c: CanvasRenderingContext2D) => {
-    const r = seeded(21);
-    for (let y = 0; y < 8; y++) {
-      for (let x = 0; x < 8; x++) {
-        const px = x * 64;
-        const py = y * 64;
-        const g = c.createLinearGradient(px, 0, px + 64, 0);
-        if (bump) {
-          g.addColorStop(0, '#111'); g.addColorStop(0.5, '#fff'); g.addColorStop(1, '#111');
-        } else {
-          const l = 30 + r() * 13;
-          const hue = 12 + r() * 9;
-          g.addColorStop(0, `hsl(${hue} 52% ${l * 0.5}%)`);
-          g.addColorStop(0.45, `hsl(${hue} 56% ${l}%)`);
-          g.addColorStop(1, `hsl(${hue} 52% ${l * 0.5}%)`);
-        }
-        c.fillStyle = g;
-        c.fillRect(px, py, 64, 64);
-        const s = c.createLinearGradient(0, py, 0, py + 64);
-        s.addColorStop(0, 'rgba(0,0,0,.75)'); s.addColorStop(0.22, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(255,230,200,.12)');
-        c.fillStyle = s;
-        c.fillRect(px, py, 64, 64);
-      }
-    }
-  };
-  const tile = canvasTexture(512, 512, tileDraw(false));
-  const tileBump = canvasTexture(512, 512, tileDraw(true), false);
 
   // Kasavu cotton: cream weave with a woven gold border
   const clothDraw = (kind: 'colour' | 'metal' | 'bump') => (c: CanvasRenderingContext2D) => {
@@ -118,14 +81,18 @@ export function createMaterials(load: (name: string, colour?: boolean) => THREE.
   const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o);
   const phys = (o: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(o);
 
-  return {
+  const all = {
     wood: std({ map: wood, bumpMap: woodBump, bumpScale: 1.4, color: '#8a5a36', roughness: 0.58 }),
     darkWood: std({ map: wood, bumpMap: woodBump, bumpScale: 1.6, color: '#4a2f1e', roughness: 0.5 }),
     hull: std({ map: wood, bumpMap: woodBump, bumpScale: 1.6, color: '#35241a', roughness: 0.36, side: THREE.DoubleSide }),
+    mortar: std({ color: '#2b1712', roughness: 1 }),
+    battens: std({ map: wood, bumpMap: woodBump, bumpScale: 1.4, color: '#5b3a24', roughness: 0.7, side: THREE.DoubleSide }),
+    oxide: std({ color: '#6d1f17', roughness: 0.28 }),
+    terracotta: std({ color: '#a4532f', roughness: 0.82 }),
     laterite: std({ map: brick, bumpMap: brickBump, bumpScale: 3, color: '#b4705a', roughness: 0.92 }),
-    stone: std({ map: stone, bumpMap: stone, bumpScale: 1.6, color: '#8a7f76', roughness: 0.46 }),
+    stone: std({ map: stone, bumpMap: stone, bumpScale: 1.6, color: '#75695e', roughness: 0.55 }),
     granite: std({ map: stone, color: '#3f3b39', roughness: 0.34 }),
-    tile: std({ map: tile, bumpMap: tileBump, bumpScale: 5, color: '#e0a184', roughness: 0.78, side: THREE.DoubleSide }),
+    tile: std({ color: '#8e3b24', roughness: 0.8, side: THREE.DoubleSide, bumpMap: stone, bumpScale: 0.8 }),
     wall: std({ color: '#cfc5ae', roughness: 0.92, bumpMap: stone, bumpScale: 0.25 }),
     brass: std({ color: '#d29a3c', metalness: 1, roughness: 0.24, envMapIntensity: 1.7 }),
     chrome: std({ color: '#d5d8da', metalness: 1, roughness: 0.14, envMapIntensity: 1.6 }),
@@ -140,15 +107,18 @@ export function createMaterials(load: (name: string, colour?: boolean) => THREE.
       sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffe9c4'), side: THREE.DoubleSide,
     }),
     cane: std({ map: cane, bumpMap: cane, bumpScale: 2, roughness: 0.85, side: THREE.DoubleSide }),
-    grass: std({ map: grass, color: '#59643c', roughness: 1 }),
-    leaf: std({ color: '#3d5a22', roughness: 0.55, side: THREE.DoubleSide, emissive: '#1d2408', emissiveIntensity: 0.55 }),
-    bush: std({ color: '#33491f', roughness: 0.8, side: THREE.DoubleSide }),
-    trunk: std({ color: '#6d5b48', roughness: 0.95, bumpMap: woodBump, bumpScale: 3 }),
+    grass: phys({ map: grass, color: '#59643c', roughness: 1, specularIntensity: 0.1 }),
+    leaf: std({ color: '#2f3a1c', roughness: 0.6, side: THREE.DoubleSide, emissive: '#1f1c0a', emissiveIntensity: 0.35 }),
+    bush: phys({ color: '#33431f', roughness: 0.8, specularIntensity: 0.25, side: THREE.DoubleSide }),
+    trunk: phys({ color: '#7d6a56', roughness: 0.95, specularIntensity: 0.3, bumpMap: woodBump, bumpScale: 3 }),
     nut: std({ color: '#7c7a2a', roughness: 0.5 }),
     warmGlass: std({ color: '#2b1a08', emissive: '#ffffff', emissiveMap: glow, emissiveIntensity: 1.05, roughness: 0.3 }),
+    headGlass: std({ color: '#fff2d8', emissive: '#ffd9a0', emissiveIntensity: 2.4, roughness: 0.1 }),
     greenLight: std({ color: '#04140a', emissive: '#38f08d', emissiveIntensity: 3.2 }),
     lampGlass: std({ color: '#fff2d8', emissive: '#ffd08a', emissiveIntensity: 4 }),
   };
+  for (const [name, material] of Object.entries(all)) material.name = name;
+  return all;
 }
 
 export type Materials = ReturnType<typeof createMaterials>;

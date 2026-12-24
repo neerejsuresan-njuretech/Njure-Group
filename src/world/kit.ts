@@ -87,6 +87,60 @@ export function boxGeo(w: number, h: number, d: number, uv = 1) {
   return g;
 }
 
+/** Box with cut corners, so edges catch the light the way real ones do. */
+export function chamferBox(w: number, h: number, d: number, c: number, uvShift = 0) {
+  const x = w / 2, y = h / 2, z = d / 2;
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const quad = (a: V3, b: V3, e: V3, f: V3) => {
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const v = [f[0] - a[0], f[1] - a[1], f[2] - a[2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]].map(Math.abs);
+    const put = (p: V3) => {
+      pos.push(...p);
+      if (n[0] > n[1] && n[0] > n[2]) uv.push(p[2] + uvShift, p[1] + uvShift * 1.7);
+      else if (n[1] > n[2]) uv.push(p[0] + uvShift, p[2] + uvShift * 1.7);
+      else uv.push(p[0] + uvShift, p[1] + uvShift * 1.7);
+    };
+    [a, b, e, a, e, f].forEach(put);
+  };
+  const X = x - c, Y = y - c, Z = z - c;
+  quad([-X, y, Z], [X, y, Z], [X, y, -Z], [-X, y, -Z]);
+  quad([-X, -y, -Z], [X, -y, -Z], [X, -y, Z], [-X, -y, Z]);
+  quad([-X, -Y, z], [X, -Y, z], [X, Y, z], [-X, Y, z]);
+  quad([X, -Y, -z], [-X, -Y, -z], [-X, Y, -z], [X, Y, -z]);
+  quad([x, -Y, Z], [x, -Y, -Z], [x, Y, -Z], [x, Y, Z]);
+  quad([-x, -Y, -Z], [-x, -Y, Z], [-x, Y, Z], [-x, Y, -Z]);
+  quad([-X, Y, z], [X, Y, z], [X, y, Z], [-X, y, Z]);
+  quad([X, Y, -z], [-X, Y, -z], [-X, y, -Z], [X, y, -Z]);
+  quad([x, Y, Z], [x, Y, -Z], [X, y, -Z], [X, y, Z]);
+  quad([-x, Y, -Z], [-x, Y, Z], [-X, y, Z], [-X, y, -Z]);
+  quad([X, -Y, z], [x, -Y, Z], [x, Y, Z], [X, Y, z]);
+  quad([-x, -Y, Z], [-X, -Y, z], [-X, Y, z], [-x, Y, Z]);
+  quad([x, -Y, -Z], [X, -Y, -z], [X, Y, -z], [x, Y, -Z]);
+  quad([-X, -Y, -z], [-x, -Y, -Z], [-x, Y, -Z], [-X, Y, -z]);
+  const tri = (a: V3, b: V3, e: V3) => { pos.push(...a, ...b, ...e); uv.push(0, 0, 0.01, 0, 0, 0.01); };
+  tri([X, Y, z], [x, Y, Z], [X, y, Z]);
+  tri([-x, Y, Z], [-X, Y, z], [-X, y, Z]);
+  tri([x, Y, -Z], [X, Y, -z], [X, y, -Z]);
+  tri([-X, Y, -z], [-x, Y, -Z], [-X, y, -Z]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Cushion-like rounded block. */
+export function softBlock(w: number, h: number, d: number, power = 4, seg = 28) {
+  const g = new THREE.SphereGeometry(1, seg * 2, seg);
+  const p = g.attributes.position;
+  const f = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 2 / power);
+  for (let i = 0; i < p.count; i++) p.setXYZ(i, (f(p.getX(i)) * w) / 2, (f(p.getY(i)) * h) / 2, (f(p.getZ(i)) * d) / 2);
+  g.computeVertexNormals();
+  return g;
+}
+
 export function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, colour = true) {
   const canvas = document.createElement('canvas');
   canvas.width = w;

@@ -85,7 +85,18 @@
   }
 }
 
+@keyframes worldPhoto {
+  from {
+    opacity: 0;
+  }
+}
+
+.world-photo {
+  animation: worldPhoto 0.9s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .world-photo,
   .animate-christmas-twinkle {
     animation: none !important;
   }
