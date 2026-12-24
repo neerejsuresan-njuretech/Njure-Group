@@ -36,7 +36,7 @@ Each of the six stops also has film-quality pictures in `public/world/photo/`: o
 - The build writes every page out in full (`src/prerender.tsx`, `vite.config.ts`), so text and picture show before any script runs. `src/world/previews.ts` holds tiny blurred previews that travel inside the page.
 - Pictures come first and follow the scroll straight away. The live 3D is only used on the home page. It starts after the page has loaded, runs in a background worker (`src/world/worker.ts`) and fades in when it is ready, so it can't hold up scrolling.
 - Phones and tablets get a lighter version of the scene (`lite` in `src/world/scene.ts`).
-- Small devices, slow networks, data saver, and devices without a graphics chip or that can't keep up stay with the pictures. Add `?3d=on` or `?3d=off` to the address to try either.
+- Very small devices, 2G, data saver, and devices that can't keep up stay with the pictures, which glide slowly and push forward with the scroll. Add `?3d=on` (which also shows what the 3D is doing) or `?3d=off` to the address to try either.
 - Fonts are served from this site.
 
 ### Changing a scene

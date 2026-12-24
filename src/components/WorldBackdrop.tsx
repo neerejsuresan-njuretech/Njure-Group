@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { getSeasonalGreeting } from '../lib/season';
 import { normalizeRoutePath } from '../seo/routes';
@@ -58,10 +59,13 @@ export const WorldBackdrop: React.FC = () => {
   const route = normalizeRoutePath(pathname);
   const isHome = route === '/';
   const first = PAGE_STATION[route] ?? 5;
+  const box = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [world, setWorld] = useState<WorldLink | null>(null);
   // The picture on show, and the one before it while they cross over
   const [stops, setStops] = useState([first]);
+  // Shown only with ?3d=on, to see what a device is doing
+  const [note, setNote] = useState('');
 
   // Pictures follow the visitor
   useEffect(() => {
@@ -78,7 +82,10 @@ export const WorldBackdrop: React.FC = () => {
     };
     const update = () => {
       const station = isHome ? readJourney() : first;
-      if (station !== null) show(Math.round(station));
+      if (station === null) return;
+      show(Math.round(station));
+      // The camera pushes forward on the way out of a stop and settles on arrival
+      box.current?.style.setProperty('--push', String(1 + 0.45 * (station - Math.round(station))));
     };
     update();
     if (isHome && !world) window.addEventListener('scroll', update, { passive: true });
@@ -93,6 +100,10 @@ export const WorldBackdrop: React.FC = () => {
     if (!isHome || !host.current) return;
     const { run, force } = wants3D();
     if (!run) return;
+    if (force) {
+      box.current?.classList.add('world-force');
+      setNote('3D: starting');
+    }
     const target = host.current;
     let link: WorldLink | null = null;
     let timer = 0;
@@ -105,11 +116,19 @@ export const WorldBackdrop: React.FC = () => {
           dpr: window.devicePixelRatio || 1,
           lite: window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768,
           festive: getSeasonalGreeting() !== null,
-          still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          still: window.matchMedia('(prefers-reduced-motion: reduce)').matches && !force,
           start: readJourney() ?? 0,
-          force,
         },
-        { ready: () => setWorld(link), failed: () => setWorld(null) },
+        {
+          ready: () => {
+            setWorld(link);
+            if (force) setNote('3D: running');
+          },
+          failed: (why) => {
+            setWorld(null);
+            if (force) setNote(`3D: stopped (${why.slice(0, 120)})`);
+          },
+        },
       );
     };
     const queue = () => { timer = window.setTimeout(start, 400); };
@@ -158,17 +177,19 @@ export const WorldBackdrop: React.FC = () => {
 
   return (
     <div
+      ref={box}
       aria-hidden="true"
       className="world-preview pointer-events-none fixed inset-x-0 top-0 h-lvh z-0 overflow-hidden"
       style={{ '--wide': preview('wide', first), '--tall': preview('tall', first) } as React.CSSProperties}
     >
       {stops.map((stop, i) => (
-        <picture key={stop} className={i > 0 ? 'world-photo block absolute inset-0' : 'block absolute inset-0'}>
+        <picture key={stop} className={i > 0 ? 'world-photo world-push block absolute inset-0' : 'world-push block absolute inset-0'}>
           <source media={TALL} srcSet={picture('tall', stop)} />
-          <img src={picture('wide', stop)} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover scale-[1.08]" />
+          <img src={picture('wide', stop)} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover world-drift" />
         </picture>
       ))}
       <div ref={host} className={`absolute inset-0 transition-opacity duration-1000 ${world ? 'opacity-100' : 'opacity-0'}`} />
+      {note && createPortal(<p id="world-note" className="fixed top-24 left-3 z-[70] rounded bg-black px-3 py-1.5 text-sm text-white">{note}</p>, document.body)}
       {!isHome && <div className="absolute inset-0 bg-[#061812]/75" />}
     </div>
   );
