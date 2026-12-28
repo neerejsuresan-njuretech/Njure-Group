@@ -56,8 +56,14 @@ export const VERTICALS: VerticalData[] = [
       {
         name: 'Kadalas',
         kind: 'PDF and photo tools',
-        summary: '30 free PDF and photo tools that work inside your browser, so your files are never uploaded.',
+        summary: '31 free PDF and photo tools that work inside your browser, so your files are never uploaded.',
         url: 'https://kadalas.njuregroup.in'
+      },
+      {
+        name: 'Kurukku',
+        kind: 'Link shortener',
+        summary: 'Free short links with your own name, a QR code and click counts.',
+        url: 'https://kurukku.njuregroup.in'
       }
     ],
     status: 'Operational',
@@ -66,6 +72,7 @@ export const VERTICALS: VerticalData[] = [
     keyInitiatives: [
       'SCRIBBLE-IT Open-Source IT Management',
       'Kadalas PDF and Photo Tools',
+      'Kurukku Link Shortener',
       'Conversational Voice AI & Empathy-First Support',
       'Resilient Cloud Infrastructure & Data Sovereignty',
       'Remote Customer Support, Back-Office & E-Commerce Operations'

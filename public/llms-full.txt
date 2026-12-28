@@ -28,7 +28,8 @@ The enterprise operates on the foundational conviction that technology must upho
 ### A. Njure Tech (Enterprise Solutions & Voice AI)
 - **Portal**: https://tech.njuregroup.in
 - **Core Product**: SCRIBBLE-IT (https://scribbleit.njuregroup.in) — a free, open-source (AGPL-3.0) IT Service Management (ITSM) platform featuring predictive incident routing, automated root-cause discovery, and zero-trust security postures.
-- **Kadalas** (https://kadalas.njuregroup.in): 30 free PDF and photo tools that work inside the browser, so files are never uploaded. Free with ads.
+- **Kadalas** (https://kadalas.njuregroup.in): 31 free PDF and photo tools that work inside the browser, so files are never uploaded. Free with ads.
+- **Kurukku** (https://kurukku.njuregroup.in): A free link shortener with custom names, QR codes and click counts. Free links first show one of the group's sites for 10 seconds. Ad-free clicks cost ₹1 for 100.
 - **Voice AI Architecture**: Low-latency conversational AI engines capable of processing regional Malayalam, Hindi, and English accents with high fidelity for automated customer operations and public service helplines.
 - **Cloud Engineering**: Sovereign cloud architectures designed for Indian enterprise data compliance, high-availability multi-region failover, and audited microservice fabrics.
 

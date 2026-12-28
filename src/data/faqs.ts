@@ -27,7 +27,7 @@ export const FAQS: FAQItem[] = [
     category: 'Everyday Tools',
     question: "What is Kadalas, and are my files safe with it?",
     answer:
-      "Kadalas is a set of 30 free PDF and photo tools by Njure Tech, for jobs such as merging, compressing and signing PDFs or preparing form photos. The tools work inside your browser, so your files stay on your device and are never uploaded. The site is free with ads. Open it at kadalas.njuregroup.in."
+      "Kadalas is a set of 31 free PDF and photo tools by Njure Tech, for jobs such as merging, compressing and signing PDFs or preparing form photos. The tools work inside your browser, so your files stay on your device and are never uploaded. The site is free with ads. Open it at kadalas.njuregroup.in."
   },
   {
     category: 'Rentals & Local Helpers',

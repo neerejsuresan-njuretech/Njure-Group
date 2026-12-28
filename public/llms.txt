@@ -12,13 +12,14 @@ Corporate Hotline / Telephone: +91 8281877050
 
 - [Njure Tech](https://tech.njuregroup.in): Enterprise Technology, conversational voice AI, and remote customer support and back-office operations.
 - [SCRIBBLE-IT](https://scribbleit.njuregroup.in): Free, open-source (AGPL-3.0) IT Service Management platform by Njure Tech. Source: https://github.com/neerejsuresan-njuretech/Scribble-IT-Test
-- [Kadalas](https://kadalas.njuregroup.in): 30 free PDF and photo tools by Njure Tech that work inside the browser, so files are never uploaded.
+- [Kadalas](https://kadalas.njuregroup.in): 31 free PDF and photo tools by Njure Tech that work inside the browser, so files are never uploaded.
+- [Kurukku](https://kurukku.njuregroup.in): Free link shortener by Njure Tech with custom names, QR codes and click counts.
 - [Vastrathalam](https://vastrathalam.njuregroup.in): Handloom heritage apparel preserving authentic Kerala Kasavu weaves (Balaramapuram, Chendamangalam, Kuthampully) with 100% fair trade direct weaver compensation.
 - [Dozo](https://dozo.njuregroup.in): Open as a trial. Furniture, appliance, electronics, tool and event rentals in Kerala by the hour, day or month, and local helpers for delivery, loading and repairs, who keep over 92% of their earnings.
 - [B+ Energies](https://njuregroup.in/verticals/): Sustainable clean mobility engineering developing parallel hybrid motorcycle powertrains targeting a 45–60% cut in daily commuting fuel costs.
 - [Njure Entertainments](https://njuregroup.in/verticals/#njure-entertainments): The home of all gaming and entertainment projects in the group.
   - [True City: The Mirror World](https://play.njuregroup.in): A 3D Kerala in the browser with 49 towns. Free, early version, rated 18+ for violence, crime and strong language.
-  - [Funzone](https://funzone.njuregroup.in): 45 free browser games to play alone, on one phone or online with friends.
+  - [Funzone](https://funzone.njuregroup.in): 45 free browser games to play alone, on one phone or online with friends. Each game has its own page, listed at https://funzone.njuregroup.in/llms.txt.
   - [Ludo with friends](https://ludo.njuregroup.in): Online Ludo for two to four players.
 
 ## Corporate Structure & Key Pages

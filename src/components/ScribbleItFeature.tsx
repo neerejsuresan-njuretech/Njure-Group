@@ -93,7 +93,7 @@ export const ScribbleItFeature: React.FC = () => (
             Kadalas: PDF and photo tools that keep your files with you
           </h2>
           <p className="mt-3 text-base text-slate-300 leading-relaxed max-w-2xl">
-            Merge, compress, sign and convert PDFs, or prepare a form photo. All 30 tools are free and work inside
+            Merge, compress, sign and convert PDFs, or prepare a form photo. All 31 tools are free and work inside
             your browser, so nothing is uploaded. The name is Malayalam for paper.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row">
