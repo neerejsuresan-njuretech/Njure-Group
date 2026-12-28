@@ -1,3 +1,14 @@
+/** Something a visitor can open and use today. */
+export interface Product {
+  name: string;
+  /** Two or three words, for short lists */
+  kind: string;
+  summary: string;
+  url: string;
+  /** Shown beside the link, such as an age rating */
+  note?: string;
+}
+
 export interface VerticalData {
   id: string;
   name: string;
@@ -8,7 +19,10 @@ export interface VerticalData {
   description: string;
   externalLink?: string;
   externalLinkLabel?: string;
-  status: 'Operational' | 'Active Growth' | 'In Development' | 'R&D Phase';
+  /** Two or three words, for short lists */
+  kind: string;
+  products?: Product[];
+  status: 'Operational' | 'Open Trial' | 'In Development' | 'R&D Phase';
   accentColor: string;
   iconName: string;
   keyInitiatives: string[];
@@ -26,16 +40,32 @@ export const VERTICALS: VerticalData[] = [
     humanMission:
       'We believe world-class technology should enrich communities, creating high-value engineering careers right here in Kerala while building software that removes workplace burnout.',
     summary:
-      'Open-source IT service management with SCRIBBLE-IT, conversational voice AI, and remote customer support and back-office operations.',
+      'Open-source IT management with SCRIBBLE-IT, private PDF and photo tools with Kadalas, conversational voice AI, and remote customer support and back-office operations.',
     description:
       'Njure Tech is founded on the conviction that high-tier software engineering does not require migrating away from loved ones and hometowns. Operating from Kozhikode, our engineers build resilient enterprise architectures, modern IT service management workflows with SCRIBBLE-IT, and low-latency voice AI agents designed to handle repetitive customer friction so human teams can focus on empathy and meaningful problem solving.',
     externalLink: 'https://tech.njuregroup.in',
     externalLinkLabel: 'tech.njuregroup.in',
+    kind: 'IT and operations',
+    products: [
+      {
+        name: 'SCRIBBLE-IT',
+        kind: 'IT management',
+        summary: 'Free, open-source IT service management for the web, Windows, macOS and Linux.',
+        url: 'https://scribbleit.njuregroup.in'
+      },
+      {
+        name: 'Kadalas',
+        kind: 'PDF and photo tools',
+        summary: '30 free PDF and photo tools that work inside your browser, so your files are never uploaded.',
+        url: 'https://kadalas.njuregroup.in'
+      }
+    ],
     status: 'Operational',
     accentColor: '#38bdf8',
     iconName: 'Server',
     keyInitiatives: [
       'SCRIBBLE-IT Open-Source IT Management',
+      'Kadalas PDF and Photo Tools',
       'Conversational Voice AI & Empathy-First Support',
       'Resilient Cloud Infrastructure & Data Sovereignty',
       'Remote Customer Support, Back-Office & E-Commerce Operations'
@@ -83,6 +113,7 @@ export const VERTICALS: VerticalData[] = [
       'Vastrathalam was born out of profound love for Kerala’s living textile traditions. Handloom weaving is not merely fabric; it is generations of inherited artistry passed down through families in Balaramapuram, Chendamangalam, and Kuthampully. By eliminating exploitative middlemen and opening a direct global digital storefront, Vastrathalam guarantees fair-trade prosperity to master weavers while delivering pure, unadulterated cotton and zari drapes to homes worldwide.',
     externalLink: 'https://vastrathalam.njuregroup.in',
     externalLinkLabel: 'vastrathalam.njuregroup.in',
+    kind: 'Kerala handlooms',
     status: 'Operational',
     accentColor: '#fbbf24',
     iconName: 'Sparkles',
@@ -125,50 +156,53 @@ export const VERTICALS: VerticalData[] = [
   {
     id: 'dozo',
     name: 'Dozo',
-    division: 'Hyperlocal Community Platform',
-    tagline: 'Empowering Local Hands. Strengthening Neighborhoods.',
+    division: 'Rentals & Local Helpers',
+    tagline: 'Do more with Dozo.',
     humanMission:
-      'The heart of any town is its local workers. We are building Dozo to give electricians, plumbers, and neighborhood merchants fair work, instant pay, and community respect.',
+      'The heart of any town is its local workers and shops. Dozo lets families rent what they need instead of buying it, and gives neighborhood helpers, drivers and shop owners fair, respected work.',
     summary:
-      'A proposed hyperlocal marketplace and dignified gig-work platform connecting local households with trusted neighborhood specialists.',
+      'Rent furniture, appliances, tools and event gear in Kerala by the hour, day or month, and book local helpers for delivery, loading and repairs.',
     description:
-      'Too many gig workers and local service trades are trapped in asymmetric platforms with hidden penalties, unpredictable wages, and faceless algorithms. Dozo reimagines the hyperlocal economy around dignity, mutual respect, and neighborhood trust. When a family needs an emergency electrical fix, an appliance repair, or artisan produce, Dozo is being built to pair them with verified local professionals, with fair commissions and prompt digital escrow payouts.',
-    status: 'In Development',
+      'A cot for a visiting parent, a fridge for a rented room, chairs for a function: many things are needed for a while, not forever. With Dozo you pick the item and the dates, and we confirm stock and timing with you on WhatsApp before you pay anything. Payment is by UPI, with any refundable deposit shown separately. Local drivers deliver and collect, taking condition photos both times. Shops and individuals can rent out what sits idle, and helpers keep over 92% of what they earn on each task. Dozo is open now as a trial, in English and Malayalam.',
+    externalLink: 'https://dozo.njuregroup.in',
+    externalLinkLabel: 'dozo.njuregroup.in',
+    kind: 'Rentals and helpers',
+    status: 'Open Trial',
     accentColor: '#34d399',
     iconName: 'MapPin',
     keyInitiatives: [
-      'Dignified Gig Work with Fair Wage Transparency',
-      'Rapid Neighborhood Matching within 5 Kilometers',
-      'Support for Local Mom-and-Pop Merchants',
-      'Community Verification & Mutual Trust Badges'
+      'Hourly, Daily and Monthly Rentals',
+      'Local Helpers for Delivery, Loading and Repairs',
+      'Income for Shops and Individuals Who List Items',
+      'Booking in English and Malayalam'
     ],
     metrics: [
-      { label: 'Target Earnings Retained', value: '92%+' },
-      { label: 'Target Service Match', value: '<5 Mins' },
-      { label: 'Community Focus', value: 'Neighborhood First' }
+      { label: 'Kept by Helpers', value: '92%+' },
+      { label: 'Shortest Rental', value: '1 Hour' },
+      { label: 'Longest Rental', value: '3 Years' }
     ],
     impactStories: [
       {
-        title: 'Fair Pay for Local Trades',
-        story: 'Enabling independent trade workers to take pride in their craft, receive instant pay, and build loyal neighborhood clientele.'
+        title: 'Rent Instead of Buying',
+        story: 'Students, new families and people hosting functions can use good furniture, appliances and tools without paying the full price for them.'
       },
       {
-        title: 'Reliable Community Safety',
-        story: 'Giving families complete peace of mind when inviting skilled technicians into their homes through verified community accountability.'
+        title: 'Fair Pay for Local Trades',
+        story: 'Helpers are paid for each task and keep over 92% of it, so the person doing the work takes home the earnings.'
       }
     ],
     domainFeatures: [
       {
-        title: 'Neighborhood Trade Discovery',
-        desc: 'Instant booking for certified electricians, plumbers, carpenters, and appliance repair specialists in your immediate vicinity.'
+        title: 'Rentals Without Lock-In',
+        desc: 'Furniture, appliances, electronics, tools and event gear, from one hour to three years.'
       },
       {
-        title: 'Fair-Share Worker Escrow',
-        desc: 'No predatory commission fees; transparent rates where the person performing the labor takes home their rightful earnings.'
+        title: 'Confirmed Before You Pay',
+        desc: 'Stock and timing are checked with you on WhatsApp first. Refundable deposits are shown separately.'
       },
       {
-        title: 'Hyperlocal Merchant Commerce',
-        desc: 'Connecting neighborhood bakeries, artisans, and family stores to customers with eco-friendly local delivery.'
+        title: 'Earn With Dozo',
+        desc: 'Shops and individuals can list items they own, and helpers can take paid delivery, loading and repair tasks.'
       }
     ]
   },
@@ -183,6 +217,7 @@ export const VERTICALS: VerticalData[] = [
       'An automotive engineering initiative researching hybrid two-wheelers and regenerative battery systems engineered for everyday Indian roads.',
     description:
       'For millions of hardworking individuals across South India, a two-wheeler is more than transportation—it is the lifeline to employment, education, and family well-being. With fluctuating fuel prices placing a heavy burden on household budgets, B+ Energies is researching parallel hybrid motorcycle powertrains. By pairing existing fuel reliability with intelligent electric torque for stop-and-go city traffic, we target cutting commuting costs by half without requiring costly charger installations.',
+    kind: 'Hybrid two-wheelers',
     status: 'R&D Phase',
     accentColor: '#60a5fa',
     iconName: 'Zap',
@@ -219,6 +254,78 @@ export const VERTICALS: VerticalData[] = [
       {
         title: 'Accessible Maintenance',
         desc: 'Designed so trusted neighborhood motorcycle mechanics can easily service components without needing proprietary tooling.'
+      }
+    ]
+  },
+  {
+    id: 'njure-entertainments',
+    name: 'Njure Entertainments',
+    division: 'Games & Entertainment',
+    tagline: 'Play that feels like home.',
+    humanMission:
+      'Kerala has always known how to play, from boat races to Pallanguzhi. We make games that carry those places and pastimes, and that friends can share without buying or installing anything.',
+    summary:
+      'The home of every game and entertainment project in the group: True City, Funzone and Ludo with friends. All of them are free and open in your browser.',
+    description:
+      'Njure Entertainments brings all gaming and entertainment work in Njure Group under one name. True City: The Mirror World is a living 3D Kerala to walk, drive and work in. Funzone is a shelf of quick games for a spare minute or a long evening. Ludo with friends brings the family board online. Each one runs in the browser on a phone, tablet or computer, and each one can be played together.',
+    kind: 'Games',
+    products: [
+      {
+        name: 'True City: The Mirror World',
+        kind: 'Kerala in 3D, 18+',
+        summary: 'A living Kerala in your browser. Walk and drive through 49 towns, talk to people in Malayalam, rent a home, open a shop and play with friends.',
+        url: 'https://play.njuregroup.in',
+        note: 'Early version. 18+ for violence, crime and strong language.'
+      },
+      {
+        name: 'Funzone',
+        kind: '45 free games',
+        summary: '45 games and 2,230 levels, from Kalari Fight and Boat Race to Sudoku and Pallanguzhi. Play alone, share one phone or race friends online.',
+        url: 'https://funzone.njuregroup.in'
+      },
+      {
+        name: 'Ludo with friends',
+        kind: 'Online board game',
+        summary: 'Ludo for two to four players. Open a table, send the link and roll, or play against the computer.',
+        url: 'https://ludo.njuregroup.in'
+      }
+    ],
+    status: 'Operational',
+    accentColor: '#f472b6',
+    iconName: 'Gamepad2',
+    keyInitiatives: [
+      'Games Set in Kerala, With Malayalam Voices',
+      'Online Play With Friends',
+      'Made for Phone, Tablet and Computer',
+      'Free, With Nothing to Download'
+    ],
+    metrics: [
+      { label: 'Games to Play', value: '47' },
+      { label: 'Funzone Levels', value: '2,230' },
+      { label: 'Towns in True City', value: '49' }
+    ],
+    impactStories: [
+      {
+        title: 'Kerala on Screen',
+        story: 'True City is set in towns from across the state, with townspeople who speak Malayalam and a sun that follows the real one.'
+      },
+      {
+        title: 'Easy to Share',
+        story: 'No downloads and nothing to buy. Funzone and Ludo can be shared on a single phone when friends or family are together.'
+      }
+    ],
+    domainFeatures: [
+      {
+        title: 'Open-World Play',
+        desc: 'A 3D Kerala with homes to rent, shops to open and streets to share with other players.'
+      },
+      {
+        title: 'Quick Games',
+        desc: 'Live action, puzzles, one-minute games and board games, each playable alone or online.'
+      },
+      {
+        title: 'Family Favourites',
+        desc: 'Ludo, Snakes and Ladders and Pallanguzhi, ready to play with people near or far.'
       }
     ]
   }

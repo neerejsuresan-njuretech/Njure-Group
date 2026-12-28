@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, ExternalLink, MapPin, Mail, Phone } from 'lucide-react';
 import { NjureEmblem } from './Logo';
 import { useSeason } from '../lib/useSeason';
+import { VERTICALS } from '../data/verticals';
 
 export const Footer: React.FC = () => {
   const greeting = useSeason();
@@ -35,7 +36,7 @@ export const Footer: React.FC = () => {
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed pt-2">
               A diversified corporate ecosystem founded on human conviction, engineering rigor,
               and community dignity. Bridging world-class enterprise software with living cultural
-              traditions and sustainable clean mobility.
+              traditions, everyday local services, sustainable clean mobility and play.
             </p>
 
             <div className="pt-2 text-xs text-slate-300/90 space-y-2">
@@ -97,92 +98,52 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Operating Divisions & Live Portals Column */}
+          {/* Ventures and everything they have open */}
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-xs font-semibold tracking-wider text-amber-200">
-              Live Venture Portals
+              Our Ventures
             </h4>
             <ul className="space-y-3 text-sm">
-              <li>
-                <a
-                  href="https://tech.njuregroup.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
-                >
-                  <div className="flex items-center justify-between text-amber-200 group-hover:text-amber-100 font-medium">
-                    <span>Njure Tech</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+              {VERTICALS.map((v) => (
+                <li key={v.id} className="p-3 rounded-lg bg-[#0b261d]/70 border border-amber-200/10">
+                  <div className="flex items-center justify-between gap-3">
+                    {v.externalLink ? (
+                      <a
+                        href={v.externalLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-medium text-amber-200 hover:text-amber-100"
+                      >
+                        <span>{v.name}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <Link to={`/verticals/#${v.id}`} className="font-medium text-amber-200 hover:text-amber-100">
+                        {v.name}
+                      </Link>
+                    )}
+                    <span className="text-xs text-slate-400 text-right">
+                      {v.status === 'Operational' ? v.kind : v.status}
+                    </span>
                   </div>
-                  <span className="text-xs text-slate-400 mt-0.5">
-                    tech.njuregroup.in · Remote Operations &amp; Voice AI
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://scribbleit.njuregroup.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
-                >
-                  <div className="flex items-center justify-between text-amber-200 group-hover:text-amber-100 font-medium">
-                    <span>SCRIBBLE-IT</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-xs text-slate-400 mt-0.5">
-                    scribbleit.njuregroup.in · Open-Source IT Management
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="https://vastrathalam.njuregroup.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
-                >
-                  <div className="flex items-center justify-between text-amber-300 group-hover:text-amber-200 font-medium">
-                    <span>Vastrathalam</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-xs text-slate-400 mt-0.5">
-                    vastrathalam.njuregroup.in · Kerala Handloom Heritage
-                  </span>
-                </a>
-              </li>
-
-              <li>
-                <Link
-                  to="/verticals/#dozo"
-                  className="flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
-                >
-                  <div className="flex items-center justify-between text-emerald-300 font-medium">
-                    <span>Dozo</span>
-                    <span className="text-[11px] text-slate-400">In Development</span>
-                  </div>
-                  <span className="text-xs text-slate-400 mt-0.5">
-                    Hyperlocal Marketplace &amp; Dignified Gig Platform
-                  </span>
-                </Link>
-              </li>
-
-              <li>
-                <Link
-                  to="/verticals/#b-plus-energies"
-                  className="flex flex-col p-2.5 rounded-lg bg-[#0b261d]/70 hover:bg-[#0e3024] border border-amber-200/10 transition-all"
-                >
-                  <div className="flex items-center justify-between text-rose-300 font-medium">
-                    <span>B+ Energies</span>
-                    <span className="text-[11px] text-slate-400">R&amp;D Phase</span>
-                  </div>
-                  <span className="text-xs text-slate-400 mt-0.5">
-                    Hybrid Two-Wheeler Clean Mobility R&amp;D
-                  </span>
-                </Link>
-              </li>
+                  {v.products && (
+                    <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
+                      {v.products.map((product) => (
+                        <li key={product.url}>
+                          <a
+                            href={product.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block py-1 text-slate-300 hover:text-amber-200 underline decoration-amber-200/30 underline-offset-4"
+                          >
+                            {product.name.split(/:| with/)[0]}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
 

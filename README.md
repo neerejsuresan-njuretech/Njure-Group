@@ -17,7 +17,8 @@ Pushing to `main` builds the site and publishes it to GitHub Pages.
 
 | To change | Edit |
 | --- | --- |
-| The four businesses | `src/data/verticals.ts` |
+| The five businesses and their products | `src/data/verticals.ts` |
+| Pictures of the games and Kadalas | `public/ventures/` |
 | Home page questions and answers | `src/data/faqs.ts` |
 | Page titles and search descriptions | `src/seo/routes.ts` |
 | Christmas and New Year dates and greetings | `src/lib/season.ts` |

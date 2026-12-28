@@ -12,12 +12,15 @@ import { AnimatedCounter } from '../components/AnimatedCounter';
 import { FAQ } from '../components/FAQ';
 import { ScribbleItFeature } from '../components/ScribbleItFeature';
 import { Journey } from '../components/Journey';
+import { EntertainmentsFeature } from '../components/EntertainmentsFeature';
 
 export const HomePage: React.FC = () => {
   return (
     <div>
 
       <Journey />
+
+      <EntertainmentsFeature />
 
       {/* GLOBAL IMPACT STATISTICS SECTION WITH ANIMATED COUNTERS */}
       <section className="py-20 md:py-28 bg-[#05150f] border-b border-amber-200/10 relative overflow-hidden">
@@ -45,7 +48,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="text-xs text-slate-400 shrink-0">
-              Validated operational figures across all 4 group verticals
+              Figures from Njure Tech, Vastrathalam, Dozo and B+ Energies
             </div>
           </div>
 
@@ -188,8 +191,8 @@ export const HomePage: React.FC = () => {
 
           <p className="text-base sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed">
             We reject the notion of cold, impersonal conglomerate expansion. At Njure Group, every line
-            of code we deploy, every saree we send to a family across the globe, every electrician we match
-            in a neighborhood, and every clean engine we prototype is designed to preserve human dignity,
+            of code we deploy, every saree we send to a family across the globe, every helper we match
+            in a neighborhood, every clean engine we prototype, and every game we share is designed to preserve human dignity,
             lighten household burdens, and elevate community pride.
           </p>
 

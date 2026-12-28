@@ -19,7 +19,7 @@ export const Philosophy: React.FC = () => {
       summary:
         'A multi-venture architectural model where each operating vertical shares core infrastructure, strategic capital, and intelligence.',
       description:
-        'Rather than isolated experiments, Njure Group ventures function as an interconnected mesh. Operational learnings, technical components, and market logistics developed in one vertical cross-pollinate across digital commerce, enterprise software, and mobility engineering.'
+        'Rather than isolated experiments, Njure Group ventures function as an interconnected mesh. Operational learnings, technical components, and market logistics developed in one vertical cross-pollinate across digital commerce, enterprise software, mobility engineering, and games.'
     },
     {
       index: '03',

@@ -26,10 +26,10 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     path: '/',
     canonicalUrl: `${SITE_ORIGIN}/`,
     outputDir: '',
-    title: 'Njure Group – Enterprise Tech, Handloom & Clean Mobility',
+    title: 'Njure Group – Technology, Handloom, Mobility & Games',
     description:
-      'Explore Njure Group in Kozhikode, Kerala: enterprise ITSM & Voice AI (Njure Tech), handloom heritage (Vastrathalam), Dozo hyperlocal trade, and B+ Energies.',
-    ogTitle: 'Njure Group – Enterprise Tech, Handloom & Clean Mobility',
+      'Njure Group in Kozhikode, Kerala: Njure Tech, Vastrathalam handlooms, Dozo rentals, B+ Energies, and games from Njure Entertainments.',
+    ogTitle: 'Njure Group – Technology, Handloom, Mobility & Games',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -37,9 +37,9 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           '@type': 'WebPage',
           '@id': `${SITE_ORIGIN}/#webpage`,
           url: `${SITE_ORIGIN}/`,
-          name: 'Njure Group – Enterprise Tech, Handloom & Clean Mobility',
+          name: 'Njure Group – Technology, Handloom, Mobility & Games',
           description:
-            'Corporate portal of Njure Group — a diversified enterprise ecosystem headquartered in Kozhikode, Kerala across enterprise software, handloom heritage, hyperlocal trade, and clean hybrid mobility.',
+            'Corporate portal of Njure Group — a diversified enterprise ecosystem headquartered in Kozhikode, Kerala across enterprise software, handloom heritage, rentals and local help, clean hybrid mobility, and games.',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
           about: { '@id': `${SITE_ORIGIN}/#corporation` },
           inLanguage: 'en-IN',
@@ -92,10 +92,10 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
     path: '/verticals',
     canonicalUrl: `${SITE_ORIGIN}/verticals/`,
     outputDir: 'verticals',
-    title: 'Operating Verticals – Njure Tech, Vastrathalam, Dozo, B+',
+    title: 'Our Verticals – Njure Tech, Vastrathalam, Dozo & Games',
     description:
-      'Explore Njure Group’s four divisions: Njure Tech (SCRIBBLE-IT ITSM & Voice AI), Vastrathalam Kasavu handlooms, Dozo hyperlocal trade, and B+ Energies.',
-    ogTitle: 'Operating Verticals – Njure Tech, Vastrathalam, Dozo, B+',
+      'Njure Group’s five divisions: Njure Tech (SCRIBBLE-IT, Kadalas), Vastrathalam handlooms, Dozo rentals, B+ Energies, and Njure Entertainments games.',
+    ogTitle: 'Our Verticals – Njure Tech, Vastrathalam, Dozo & Games',
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -103,9 +103,9 @@ export const SEO_ROUTES: RouteSeoConfig[] = [
           '@type': 'CollectionPage',
           '@id': `${SITE_ORIGIN}/verticals/#webpage`,
           url: `${SITE_ORIGIN}/verticals/`,
-          name: 'Operating Verticals – Njure Tech, Vastrathalam, Dozo, B+',
+          name: 'Our Verticals – Njure Tech, Vastrathalam, Dozo & Games',
           description:
-            'Explore Njure Group’s four divisions: Njure Tech (SCRIBBLE-IT ITSM & Voice AI), Vastrathalam Kasavu handlooms, Dozo hyperlocal trade, and B+ Energies.',
+            'Njure Group’s five divisions: Njure Tech (SCRIBBLE-IT, Kadalas), Vastrathalam handlooms, Dozo rentals, B+ Energies, and Njure Entertainments games.',
           isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
           about: { '@id': `${SITE_ORIGIN}/#corporation` },
           inLanguage: 'en-IN',

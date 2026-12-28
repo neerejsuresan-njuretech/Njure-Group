@@ -80,7 +80,7 @@ export const AboutPage: React.FC = () => {
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="p-3 rounded-lg bg-white/5 border border-amber-200/10">
-                    <div className="text-lg font-bold text-white font-mono-numbers">4 Divisions</div>
+                    <div className="text-lg font-bold text-white font-mono-numbers">5 Divisions</div>
                     <div className="text-[11px] text-slate-300">Interlocking Ventures</div>
                   </div>
                   <div className="p-3 rounded-lg bg-white/5 border border-amber-200/10">
@@ -108,7 +108,7 @@ export const AboutPage: React.FC = () => {
                 Kozhikode District, Kerala State, India — PIN 673612
               </p>
               <div className="pt-2 text-xs text-slate-400">
-                Operating across enterprise software, cultural textiles, hyperlocal trade, and clean vehicle engineering.
+                Operating across enterprise software, cultural textiles, rentals and local help, clean vehicle engineering, and games.
               </div>
             </div>
 
@@ -191,7 +191,7 @@ export const AboutPage: React.FC = () => {
               See How Our Philosophy Translates to Action
             </h3>
             <p className="text-sm text-slate-200 mt-1 max-w-xl">
-              Inspect our four specialized operating verticals across technology, apparel, local commerce, and clean transport.
+              Inspect our five specialized operating verticals across technology, apparel, rentals, clean transport, and games.
             </p>
           </div>
           <Link
