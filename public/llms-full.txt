@@ -11,12 +11,13 @@ Phone Contact: +91 8281877050
 
 ## 1. Executive Summary
 
-Njure Group is a diversified enterprise ecosystem and conglomerate headquartered in Kozhikode, Kerala, India. The group operates across four core industry sectors:
+Njure Group is a diversified enterprise ecosystem and conglomerate headquartered in Kozhikode, Kerala, India. The group operates across five core industry sectors:
 
 1. **Enterprise Technology & Voice AI (Njure Tech)**
 2. **Handloom Heritage & Ethnic Commerce (Vastrathalam)**
-3. **Hyperlocal Trade & Gig Worker Marketplace (Dozo)**
+3. **Rentals & Local Helpers (Dozo)**
 4. **Clean Mobility & Powertrain Engineering (B+ Energies)**
+5. **Games & Entertainment (Njure Entertainments)**
 
 The enterprise operates on the foundational conviction that technology must uphold human dignity and economic sovereignty for working families and traditional craftspeople, rather than extracting economic value through cold algorithmic monopolies.
 
@@ -27,6 +28,7 @@ The enterprise operates on the foundational conviction that technology must upho
 ### A. Njure Tech (Enterprise Solutions & Voice AI)
 - **Portal**: https://tech.njuregroup.in
 - **Core Product**: SCRIBBLE-IT (https://scribbleit.njuregroup.in) — a free, open-source (AGPL-3.0) IT Service Management (ITSM) platform featuring predictive incident routing, automated root-cause discovery, and zero-trust security postures.
+- **Kadalas** (https://kadalas.njuregroup.in): 30 free PDF and photo tools that work inside the browser, so files are never uploaded. Free with ads.
 - **Voice AI Architecture**: Low-latency conversational AI engines capable of processing regional Malayalam, Hindi, and English accents with high fidelity for automated customer operations and public service helplines.
 - **Cloud Engineering**: Sovereign cloud architectures designed for Indian enterprise data compliance, high-availability multi-region failover, and audited microservice fabrics.
 
@@ -36,16 +38,23 @@ The enterprise operates on the foundational conviction that technology must upho
 - **Economic Model**: 100% fair trade direct weaver cooperative partnerships. Eliminates exploitative middlemen by wiring retail gross margins directly to artisan bank accounts.
 - **Traceability**: Cryptographically verified handloom authenticity certificates accompanying every textile, guaranteeing genuine zari and certified natural organic cotton threads.
 
-### C. Dozo (Hyperlocal Service Marketplace)
-- **Status**: In development, not yet launched
-- **Focus**: Neighborhood tradespeople — electricians, plumbers, carpenters, masonry artisans, and domestic repair specialists.
-- **Fair Commission Charter**: Designed so that service partners keep over 92% of their service fees, compared to 25–40% extracted by legacy gig conglomerates.
-- **Architecture**: 5-kilometer hyper-localized geofenced dispatch algorithm that minimizes deadhead transit times and reduces carbon emissions. Digital escrow settlements are planned to disburse funds within 15 minutes of job verification.
+### C. Dozo (Rentals & Local Helpers)
+- **Portal**: https://dozo.njuregroup.in
+- **Status**: Open as a trial, in English and Malayalam
+- **Rentals**: Furniture, appliances, electronics, tools and event gear in Kerala, from one hour to three years, with no lock-in.
+- **How it works**: Stock and timing are confirmed on WhatsApp before payment. Payment is by UPI, with refundable deposits shown separately. Local drivers deliver and collect.
+- **Earning**: Shops and individuals can list items they own. Helpers take delivery, loading and repair tasks and keep over 92% of what they earn.
 
 ### D. B+ Energies (Sustainable Mobility Engineering)
 - **Focus**: Parallel hybrid motorcycle powertrains for mass-market two-wheelers.
 - **Engineering Target**: 45% to 60% reduction in daily household fuel expenditure without range anxiety or charging infrastructure dependency.
 - **Technology**: Intelligent electronic torque assist for urban stop-and-go congestion paired with ultra-lean burn internal combustion optimization for highway cruising.
+
+### E. Njure Entertainments (Games & Entertainment)
+- **Role**: The home of all gaming and entertainment projects in Njure Group.
+- **True City: The Mirror World** (https://play.njuregroup.in): A living 3D Kerala in the browser. Walk and drive through 49 towns, talk to people in Malayalam, rent a home, open a shop and play with friends. Free, early version, rated 18+ for violence, crime and strong language.
+- **Funzone** (https://funzone.njuregroup.in): 45 free games and 2,230 levels across live action, puzzles, quick play and board games. Play alone, on one phone or online with friends.
+- **Ludo with friends** (https://ludo.njuregroup.in): Online Ludo for two to four players, or against the computer.
 
 ---
 

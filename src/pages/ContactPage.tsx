@@ -376,10 +376,11 @@ Official Inquiries: info@njuregroup.in | +91 8281877050`;
                       className="w-full px-4 py-3 rounded-lg bg-[#061812] border border-amber-200/20 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
                     >
                       <option value="General Partnership">General Partnership &amp; Executive Desk</option>
-                      <option value="Njure Tech">Njure Tech (ITSM &amp; Voice AI Solutions)</option>
+                      <option value="Njure Tech">Njure Tech (ITSM, Kadalas &amp; Voice AI)</option>
                       <option value="Vastrathalam">Vastrathalam (Kerala Handlooms &amp; Sourcing)</option>
-                      <option value="Dozo">Dozo (Hyperlocal Platform &amp; Gig Economy)</option>
+                      <option value="Dozo">Dozo (Rentals &amp; Local Helpers)</option>
                       <option value="B+ Energies">B+ Energies (Hybrid Two-Wheeler R&amp;D)</option>
+                      <option value="Njure Entertainments">Njure Entertainments (Games)</option>
                       <option value="Institutional Governance">Institutional Governance &amp; ESG</option>
                     </select>
                   </div>

@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, ArrowRight, Heart, CheckCircle2 } from 'lucide-react';
 import { VERTICALS } from '../data/verticals';
 
+/** Every site in the group that is open today */
+const LIVE_SITES = VERTICALS.flatMap((v) => [
+  ...(v.externalLink ? [{ name: v.name, kind: v.kind, url: v.externalLink }] : []),
+  ...(v.products ?? []).map(({ name, kind, url }) => ({ name: name.split(':')[0], kind, url })),
+]);
+
 export const VerticalsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('all');
 
@@ -23,68 +29,45 @@ export const VerticalsPage: React.FC = () => {
             Our Ecosystem &amp; Operating Verticals
           </h1>
           <p className="text-lg text-slate-200/90 leading-relaxed">
-            Four specialized business divisions united by a single vision: engineering scalable solutions
+            Five specialized business divisions united by a single vision: engineering scalable solutions
             with deep reverence for people, craft, and sustainability.
           </p>
         </div>
 
-        {/* Live Venture Quick Links Banner */}
-        <div className="p-6 rounded-2xl bg-[#0b261d] border border-amber-200/20 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-amber-200/15">
-            <div>
-              <div className="text-xs text-amber-300 font-semibold tracking-wider">
-                Enterprise Technology Portal
-              </div>
-              <h3 className="text-lg font-bold text-white mt-0.5">
-                Njure Tech
-              </h3>
-              <p className="text-xs text-slate-300 mt-0.5">
-                SCRIBBLE-IT, Voice AI &amp; Remote Business Operations
-              </p>
-            </div>
-            <a
-              href="https://tech.njuregroup.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-700 hover:bg-red-600 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>tech.njuregroup.in</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white/5 border border-amber-200/15">
-            <div>
-              <div className="text-xs text-amber-300 font-semibold tracking-wider">
-                Kerala Handloom Heritage Portal
-              </div>
-              <h3 className="text-lg font-bold text-white mt-0.5">
-                Vastrathalam
-              </h3>
-              <p className="text-xs text-slate-300 mt-0.5">
-                Kasavu Sarees, Handlooms &amp; Bespoke Ethnic Drapes
-              </p>
-            </div>
-            <a
-              href="https://vastrathalam.njuregroup.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#061812] bg-amber-400 hover:bg-amber-300 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>vastrathalam.njuregroup.in</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
+        {/* Every live site */}
+        <nav aria-labelledby="live-sites" className="p-5 sm:p-6 rounded-2xl bg-[#0b261d] border border-amber-200/20">
+          <h2 id="live-sites" className="text-lg font-bold text-white">
+            Open today
+          </h2>
+          <ul className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {LIVE_SITES.map((site) => (
+              <li key={site.url}>
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full items-start justify-between gap-2 p-3 sm:p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-amber-200/15 transition-colors focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <span>
+                    <span className="block text-sm sm:text-base font-bold text-white group-hover:text-amber-200">{site.name}</span>
+                    <span className="block mt-0.5 text-xs sm:text-sm text-slate-300">{site.kind}</span>
+                  </span>
+                  <ExternalLink className="hidden sm:block w-4 h-4 mt-1 text-amber-300 shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Interactive Filter Segmented Control */}
         <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#0b261d] rounded-xl border border-amber-200/15 max-w-fit">
           {[
-            { id: 'all', label: 'All 4 Verticals' },
+            { id: 'all', label: `All ${VERTICALS.length} Verticals` },
             { id: 'njure-tech', label: 'Njure Tech (IT & AI)' },
             { id: 'vastrathalam', label: 'Vastrathalam (Handlooms)' },
-            { id: 'dozo', label: 'Dozo (Hyperlocal)' },
+            { id: 'dozo', label: 'Dozo (Rentals)' },
             { id: 'b-plus-energies', label: 'B+ Energies (Clean Mobility)' },
+            { id: 'njure-entertainments', label: 'Njure Entertainments (Games)' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -164,6 +147,33 @@ export const VerticalsPage: React.FC = () => {
                   </p>
                 </div>
               </div>
+
+              {/* What the venture has made */}
+              {vertical.products && (
+                <div className="space-y-3">
+                  <h3 className="text-base font-semibold text-white">
+                    {vertical.kind === 'Games' ? 'Games' : 'Products'}
+                  </h3>
+                  <ul className={`grid grid-cols-1 gap-4 ${vertical.products.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+                    {vertical.products.map((product) => (
+                      <li key={product.url} className="flex flex-col p-5 rounded-xl bg-white/5 border border-amber-200/15">
+                        <h4 className="text-lg font-bold text-white">{product.name}</h4>
+                        <p className="mt-1.5 text-sm text-slate-200 leading-relaxed">{product.summary}</p>
+                        {product.note && <p className="mt-2 text-sm text-amber-200/90">{product.note}</p>}
+                        <a
+                          href={product.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-300 hover:text-amber-200"
+                        >
+                          <span>{product.url.replace('https://', '')}</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Comprehensive Description */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

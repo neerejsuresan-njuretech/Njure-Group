@@ -4,6 +4,9 @@ import { ArrowDown, ArrowRight, ExternalLink } from 'lucide-react';
 import { VERTICALS } from '../data/verticals';
 import { useSeason } from '../lib/useSeason';
 
+/** The 3D world has a place for each of these four. Njure Entertainments follows in its own section. */
+const STOPS = VERTICALS.slice(0, 4);
+
 const primary =
   'inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-red-700 hover:bg-red-600 rounded-lg shadow-lg shadow-black/40 active:scale-[0.98] transition-all whitespace-nowrap focus-visible:ring-2 focus-visible:ring-amber-400';
 const secondary =
@@ -40,12 +43,12 @@ export const Journey: React.FC = () => {
           Engineering the Future. <span className="text-amber-200">Empowering Commerce.</span>
         </h1>
         <p className="mt-5 text-base sm:text-lg text-slate-100 leading-relaxed">
-          Njure Group brings together technology, handloom, local services and clean mobility, from Vattoli Bazar in
+          Njure Group brings together technology, handloom, rentals, clean mobility and games, from Vattoli Bazar in
           Kozhikode, Kerala.
         </p>
         <div className="mt-7 flex flex-col sm:flex-row gap-3">
           <a href="#njure-tech" className={primary}>
-            <span>Meet our four businesses</span>
+            <span>Meet our five businesses</span>
             <ArrowDown className="w-4 h-4" />
           </a>
           <Link to="/contact/" className={secondary}>
@@ -54,7 +57,7 @@ export const Journey: React.FC = () => {
         </div>
       </Stop>
 
-      {VERTICALS.map((v, i) => (
+      {STOPS.map((v, i) => (
         <div key={v.id} id={v.id}>
           <Stop station={i + 1} side={i % 2 ? 'left' : 'right'} labelledBy={`${v.id}-title`}>
             <p className="text-sm font-medium text-amber-200">

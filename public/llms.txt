@@ -1,6 +1,6 @@
 # Njure Group
 
-> A diversified enterprise ecosystem headquartered in Kerala, India, driving innovation across enterprise technology, handloom heritage preservation, hyperlocal trade marketplaces, and clean mobility engineering.
+> A diversified enterprise ecosystem headquartered in Kerala, India, working across enterprise technology, handloom heritage preservation, rentals and local help, clean mobility engineering, and games.
 
 Official Domain: https://njuregroup.in
 Headquarters: Vattoli Bazar, Balussery, Kozhikode, Kerala 673612, India
@@ -12,15 +12,20 @@ Corporate Hotline / Telephone: +91 8281877050
 
 - [Njure Tech](https://tech.njuregroup.in): Enterprise Technology, conversational voice AI, and remote customer support and back-office operations.
 - [SCRIBBLE-IT](https://scribbleit.njuregroup.in): Free, open-source (AGPL-3.0) IT Service Management platform by Njure Tech. Source: https://github.com/neerejsuresan-njuretech/Scribble-IT-Test
+- [Kadalas](https://kadalas.njuregroup.in): 30 free PDF and photo tools by Njure Tech that work inside the browser, so files are never uploaded.
 - [Vastrathalam](https://vastrathalam.njuregroup.in): Handloom heritage apparel preserving authentic Kerala Kasavu weaves (Balaramapuram, Chendamangalam, Kuthampully) with 100% fair trade direct weaver compensation.
-- [Dozo](https://njuregroup.in/verticals/#dozo): In development. Hyperlocal service marketplace designed so that local electricians, plumbers, and technicians keep over 92% of their earnings.
+- [Dozo](https://dozo.njuregroup.in): Open as a trial. Furniture, appliance, electronics, tool and event rentals in Kerala by the hour, day or month, and local helpers for delivery, loading and repairs, who keep over 92% of their earnings.
 - [B+ Energies](https://njuregroup.in/verticals/): Sustainable clean mobility engineering developing parallel hybrid motorcycle powertrains targeting a 45–60% cut in daily commuting fuel costs.
+- [Njure Entertainments](https://njuregroup.in/verticals/#njure-entertainments): The home of all gaming and entertainment projects in the group.
+  - [True City: The Mirror World](https://play.njuregroup.in): A 3D Kerala in the browser with 49 towns. Free, early version, rated 18+ for violence, crime and strong language.
+  - [Funzone](https://funzone.njuregroup.in): 45 free browser games to play alone, on one phone or online with friends.
+  - [Ludo with friends](https://ludo.njuregroup.in): Online Ludo for two to four players.
 
 ## Corporate Structure & Key Pages
 
 - [Home](https://njuregroup.in/): Corporate portal, mission statement, global impact statistics, operating verticals, and verified FAQ.
 - [About Us](https://njuregroup.in/about/): Origins, history in Kozhikode, cultural heritage of Kerala, leadership philosophy, and ethical enterprise governance.
-- [Divisions & Verticals](https://njuregroup.in/verticals/): Technical roadmaps and deep architectural specifications for Njure Tech, Vastrathalam, Dozo, and B+ Energies.
+- [Divisions & Verticals](https://njuregroup.in/verticals/): Technical roadmaps and deep architectural specifications for Njure Tech, Vastrathalam, Dozo, B+ Energies, and Njure Entertainments.
 - [Vision & ESG](https://njuregroup.in/vision/): Ethical charter, worker dignity guarantees, sustainable footprint, and long-term multi-generational commitment.
 - [Careers](https://njuregroup.in/careers/): Open engineering, artisan management, field operations, and corporate leadership roles. Direct application routes to info@njuregroup.in (CC: neerej.suresan.s@gmail.com).
 - [Contact Desk](https://njuregroup.in/contact/): Official corporate desk for strategic partnerships, enterprise ITSM pilots, institutional investor inquiries, and press relations.
